@@ -99,9 +99,9 @@ export function Contact() {
       <div aria-hidden="true" className="glow-drift pointer-events-none absolute left-1/2 top-0 h-[60vh] w-[90vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.022),transparent)] blur-2xl" />
       <div className="relative mx-auto max-w-6xl">
         <Reveal className="text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-coral">Let’s build yours</p>
-          <h2 id="contact-title" className="mx-auto mt-5 max-w-4xl text-balance text-[clamp(2.6rem,7vw,5.6rem)] font-medium leading-[0.98] tracking-[-0.045em]">
-            Your business deserves <span className="serif-em text-coral">a better website.</span>
+          <p className="text-[13px] text-coral">Let’s build yours</p>
+          <h2 id="contact-title" className="mx-auto mt-5 max-w-4xl text-balance text-[clamp(2.6rem,7vw,5.6rem)] leading-[0.95]">
+            Your business deserves <span className="serif-em">a better website.</span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-muted">
             Message me on WhatsApp and get a free mockup of your homepage in {site.mockupTurnaround}. No cost, no obligation.
@@ -113,7 +113,7 @@ export function Contact() {
 
         <div className="mt-20 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
           <Reveal>
-            <form ref={formRef} onSubmit={onSubmit} noValidate className="rounded-[28px] border border-line bg-surface p-6 sm:p-8" aria-describedby="form-note">
+            <form ref={formRef} onSubmit={onSubmit} noValidate className="rounded-none border border-line bg-surface p-6 sm:p-8" aria-describedby="form-note">
               <h3 className="text-2xl font-medium tracking-tight">Prefer a form? Tell me about your project.</h3>
               <p id="form-note" className="mt-2 text-sm text-muted">I usually reply within a day, on WhatsApp or email.</p>
 
@@ -149,7 +149,7 @@ export function Contact() {
                         key={n}
                         aria-pressed={on}
                         onClick={() => toggle(n)}
-                        className={`rounded-full border px-4 py-2 text-sm transition-all duration-300 active:scale-95 ${on ? 'border-coral bg-coral text-ink' : 'border-line text-ivory/80 hover:border-ivory/30'}`}
+                        className={`rounded-none border px-4 py-2 text-sm transition duration-300 active:scale-95 ${on ? 'border-coral bg-coral text-ink' : 'border-line text-ivory/80 hover:border-ivory/30'}`}
                       >
                         {n}
                       </button>
@@ -168,11 +168,11 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="inline-flex h-12 items-center gap-2 rounded-full bg-ivory px-6 font-medium text-ink transition-transform active:scale-95 disabled:opacity-70"
+                  className="inline-flex h-12 items-center gap-2 rounded-none bg-ivory px-6 font-medium text-ink transition-transform active:scale-95 disabled:opacity-70"
                 >
                   {status === 'sending' ? <><Loader2 className="size-4 animate-spin" /> Sending…</> : 'Send enquiry'}
                 </button>
-                <a href={whatsappLink()} onClick={(e) => { e.currentTarget.href = whatsappFromForm() }} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full border border-line px-5 text-sm text-ivory transition-colors hover:border-wa/50 hover:text-wa">
+                <a href={whatsappLink()} onClick={(e) => { e.currentTarget.href = whatsappFromForm() }} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-none border border-line px-5 text-sm text-ivory transition-colors hover:border-wa/50 hover:text-wa">
                   <WhatsAppIcon className="size-4" /> Send on WhatsApp instead
                 </a>
               </div>

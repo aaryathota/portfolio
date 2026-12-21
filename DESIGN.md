@@ -4,42 +4,29 @@ This file documents what is actually built. The tokens live in `src/index.css` (
 
 ## Direction
 
-**Forest path.** The whole site sits on one aerial photo of a forest trail. A fixed copy lies behind every page under a smoked scrim, and every card is dark smoked glass (blurred photo behind a near-black tint). There is no flat or green background anywhere. Type is bone white with a pale lichen accent; WhatsApp green is reserved for the free-mockup call to action.
-
-The story is a walk. The hero is a drone flight up a forest trail to a clearing of cabins, and each stop on the trail is a real step in Aarya's path: K. J. Somaiya, Impactshaala, P.Sonkar House of Ventures, Deloitte India, TeamFlint, Runtime Solutions, and finally "Your website could be the next stop." Right after it, a ring of real screenshots and real workplaces gathers, turns and opens into an arc that leads into the project chapters. No photograph of Aarya is used as a background.
+**Darkroom** (Hallmark theme, colourway amber), chosen 21 Dec 2026. A print room with the lights off: a warm print-black ground stepped by lightness, fibre-white ink, hairline extra-condensed capitals over Barlow, radius 0, and one amber safelight. Photographs (the portrait, the forest path) are printed black and white with CSS `grayscale` and a little extra contrast; project screenshots stay in colour because they show real work. The free-mockup WhatsApp CTA keeps its green, as the one colour that is not the theme's.
 
 ## Colour tokens
 
-| Token | Value | Use |
-|---|---|---|
-| `ink` | `#0c1813` | Page background (deep forest) |
-| `ink-2` | `#10201a` | Cards and raised panels |
-| `surface` / `surface-2` | `#14271f` / `#1a3027` | Project cards, inner panels |
-| `line` | `rgb(226 232 214 / 0.1)` | Hairlines, borders, dividers |
-| `ivory` | `#ece8dc` | Primary text (bone) |
-| `muted` | `#9cab9f` | Body copy, captions (sage) |
-| `coral` | `#cddba6` | Accent: lichen. Italic serif emphasis, hero line 2. The name is historical. |
-| `coral-soft` | `#a8b98a` | Secondary accent |
-| `sea` | `#6f8a7a` | Tertiary / disabled |
-| `bloom` / `lavender` | `#e6a7a0` / `#b7a6dc` | Plant colours, available for small details |
-| `wa` / `wa-ink` | `#25d366` / `#06301a` | WhatsApp CTA only |
+Defined in `src/index.css` (`@theme`). Token names are kept from the first theme so every component follows.
 
-**Ambient background.** `html` has two faint warm light pools and a fixed 96 px grid at 2.5 % white. A static film grain (`.grain`, 6 %) sits over everything. No section ever renders on a flat, empty field.
+| Token | Value | Role |
+|---|---|---|
+| `ink` | oklch(12.5% 0.008 55) | The ground; dark text on light fills |
+| `ink-2`, `surface`, `surface-2` | oklch 16% / 16% / 20.5% | Lighter steps for panels; depth is lightness, never shadow or glow |
+| `line` | oklch(29% 0.01 55) | 1px hairline rules |
+| `ivory` / `ivory-2` | oklch 92% / 80% | Ink, and the quieter second line of a heading (`.serif-em`) |
+| `muted` | oklch(68% 0.012 65) | Captions, labels, secondary text |
+| `coral` / `coral-soft` | oklch(73% 0.15 58) / oklch(50% 0.11 52) | The amber safelight: a number, an active state, a link on hover. Never a section, wash or heading |
+| `wa` / `wa-ink` | #25d366 / #06301a | WhatsApp CTA only |
 
 ## Typography
 
-| Role | Family | Notes |
-|---|---|---|
-| Display / hero | Instrument Serif | The hero headline is measured at runtime. Line 2 is italic. |
-| Headings & UI | Geist Variable | Medium weight, tracking from −0.02em to −0.035em |
-| Emphasis | Instrument Serif italic (`.serif-em`) | One phrase per heading, in `text-coral` |
-| Labels / meta | Geist Mono | 11–12 px, uppercase, tracking 0.12–0.18em |
-
-**Type scale (fluid):**
-- Section titles: `clamp(2.2rem, 5.6vw, 4.2rem)`, line-height 1.02.
-- Hero: a sticky 100svh stage inside a 760vh walk (`JourneyHero`).
-- Body: 16–18 px, line-height 1.6.
-- Captions: 14 px.
+- **Display:** Sofia Sans Extra Condensed (`font-display`, `--font-serif` aliases it). `h1`/`h2` are capitals at 200, `h3` capitals at 400, set in `@layer base`. Buttons use it at 400.
+- **Body:** Barlow 400 (`font-sans`), 300 for leads, 500 for emphasis.
+- **Labels:** Barlow, sentence case, untracked, about 13px. No eyebrow labels above headings (the `eyebrow` text of `SectionHeading` is kept for screen readers only).
+- **Poster name:** AARYA along the bottom of the hero stays in Geist 900 (`--font-poster`), after the SYLVE reference.
+- Geist Mono remains only inside the coded interface previews.
 
 ## Layout & spacing
 

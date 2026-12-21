@@ -96,8 +96,8 @@ function RingTile({ tile, i, p, sw, sh }: { tile: Tile; i: number; p: MotionValu
       <img src={tile.src} alt="" loading="lazy" decoding="async" width={1600} height={1000} className="size-full object-cover object-top" />
     ) : (
       <span className="flex size-full flex-col justify-end bg-surface-2 p-2 text-left">
-        <span className="font-serif text-[clamp(11px,1.15vw,17px)] leading-none text-ivory">{tile.label}</span>
-        <span className="mt-1 hidden font-mono text-[7px] uppercase leading-tight tracking-[0.08em] text-coral/80 sm:block">{tile.sub}</span>
+        <span className="font-display text-[clamp(11px,1.15vw,17px)] leading-none text-ivory">{tile.label}</span>
+        <span className="mt-1 hidden text-[13px] leading-tight text-coral/80 sm:block">{tile.sub}</span>
       </span>
     )
   const cls =
@@ -170,8 +170,8 @@ export function WorkRing() {
                 className="w-[min(58vw,30rem)]"
                 aria-hidden
               >
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-coral">{hl.eyebrow}</p>
-                <p className="mt-4 text-balance font-serif text-[clamp(30px,3.8vw,58px)] leading-[1.02] tracking-[-0.01em] text-ivory">
+                <p className="text-[13px] text-coral">{hl.eyebrow}</p>
+                <p className="mt-4 text-balance font-display text-[clamp(30px,3.8vw,58px)] leading-[1.02] tracking-[-0.01em] text-ivory">
                   {hl.title[0]}
                   <br />
                   <span className="italic text-coral">{hl.title[1]}</span>

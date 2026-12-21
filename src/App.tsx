@@ -64,7 +64,7 @@ export default function App() {
     <Router>
       <div className="grain">
         <ForestBackdrop />
-        <a href="#main" className="sr-only z-[110] rounded-full bg-ivory px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        <a href="#main" className="sr-only z-[110] rounded-none bg-ivory px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Skip to content
         </a>
         <Preloader onDone={done} />

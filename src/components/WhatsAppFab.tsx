@@ -31,7 +31,7 @@ export function WhatsAppFab() {
           transition={{ type: 'spring', stiffness: 380, damping: 28 }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 flex h-14 items-center gap-3 rounded-full bg-wa pl-2 pr-5 font-medium text-wa-ink shadow-[0_12px_40px_-8px_rgb(37_211_102/0.65)] sm:right-6 sm:bottom-6 sm:pr-2 sm:hover:pr-5"
+          className="group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 flex h-14 items-center gap-3 rounded-none bg-wa pl-2 pr-5 font-medium text-wa-ink shadow-[0_12px_40px_-8px_rgb(37_211_102/0.65)] sm:right-6 sm:bottom-6 sm:pr-2 sm:hover:pr-5"
         >
           <span className="relative grid size-10 place-items-center rounded-full bg-wa-ink text-wa">
             <WhatsAppIcon className="size-5" />

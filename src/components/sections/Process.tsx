@@ -28,7 +28,7 @@ export function Process() {
         <SectionHeading
           id="process-title"
           eyebrow="How it works"
-          title={<>From first message to launch, <span className="serif-em text-coral">in four steps.</span></>}
+          title={<>From first message to launch, <span className="serif-em">in four steps.</span></>}
           intro="You see your design before you commit to anything. That’s the point of the free mockup."
         />
         <div data-steps className="relative mt-16">
@@ -39,12 +39,12 @@ export function Process() {
           <ol className="relative grid gap-10 lg:grid-cols-4 lg:gap-8">
             {steps.map((s, i) => (
               <li data-step key={s.step} className="relative pl-14 lg:pl-0 lg:pt-14">
-                <span className={`absolute left-0 top-0 grid size-10 place-items-center rounded-full border font-mono text-xs ${i === 1 ? 'border-coral bg-coral text-ink' : 'border-line bg-ink text-ivory'}`}>
+                <span className={`absolute left-0 top-0 grid size-10 place-items-center rounded-full border text-[13px] ${i === 1 ? 'border-coral bg-coral text-ink' : 'border-line bg-ink text-ivory'}`}>
                   {s.step}
                 </span>
                 <h3 className="text-xl font-medium tracking-tight">{s.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{s.body}</p>
-                {i === 1 && <p className="t-shimmer mt-3 font-mono text-xs uppercase tracking-[0.14em]" data-text="Free · no obligation">Free · no obligation</p>}
+                {i === 1 && <p className="t-shimmer mt-3 text-[13px]" data-text="Free · no obligation">Free · no obligation</p>}
               </li>
             ))}
           </ol>

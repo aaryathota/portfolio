@@ -11,7 +11,7 @@ export function Footer() {
         <div
           aria-hidden="true"
           data-mark={site.name}
-          className="select-none font-serif text-[clamp(4rem,17vw,13rem)] italic leading-[0.85] tracking-tight text-ivory/[0.07] before:content-[attr(data-mark)]"
+          className="select-none font-display text-[clamp(4rem,17vw,13rem)] leading-[0.85] tracking-tight text-ivory/[0.07] before:content-[attr(data-mark)]"
         />
         <div className="mt-10 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-1.5 text-sm text-muted">

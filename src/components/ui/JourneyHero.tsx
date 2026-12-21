@@ -27,7 +27,7 @@ import { asset } from '../../lib/asset'
    Without WebGL the plain photo pans. */
 
 const NIGHT = 'var(--color-ink)'
-const SERIF = 'var(--font-serif)'
+const SERIF = 'var(--font-display)'
 const SANS = 'var(--font-sans)'
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
@@ -156,7 +156,7 @@ function Camera({ progress, sw, sh }: { progress: MotionValue<number>; sw: Motio
       draggable={false}
       decoding="async"
       fetchPriority="high"
-      className="absolute left-0 top-0 max-w-none select-none"
+      className="absolute left-0 top-0 max-w-none select-none [filter:grayscale(1)_contrast(1.05)_brightness(0.85)]"
       style={{ width, height, x, y, scale, transformOrigin: '0 0', willChange: 'transform' }}
     />
   )
@@ -558,7 +558,7 @@ function DepthCamera({
     <>
       {showImage ? <Camera progress={progress} sw={sw} sh={sh} /> : null}
       {canvasOn ? (
-        <motion.canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 block h-full w-full" style={{ opacity: live }} />
+        <motion.canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 block h-full w-full [filter:grayscale(1)_contrast(1.05)_brightness(0.85)]" style={{ opacity: live }} />
       ) : null}
     </>
   )
@@ -670,13 +670,13 @@ export function GooButton({ label, href, external = false }: { label: string; hr
       aria-hidden={isSurface || undefined}
     >
       <span
-        className="flex h-12 items-center whitespace-nowrap rounded-full px-6 text-[15px] font-medium"
+        className="flex h-12 items-center whitespace-nowrap rounded-none px-6 text-[15px] font-medium"
         style={isSurface ? { color: 'transparent', background: fill } : { color: ink }}
       >
         {label}
       </span>
       <motion.span
-        className="grid h-12 w-12 shrink-0 place-items-center rounded-full"
+        className="grid h-12 w-12 shrink-0 place-items-center rounded-none"
         style={{ marginLeft: CIRCLE_GAP, background: isSurface ? fill : undefined }}
         variants={circle}
         transition={spring}
@@ -739,19 +739,19 @@ function Lines({ stop, lead, cta }: { stop: JourneyStop; lead: number; cta?: Rea
     <motion.div variants={group} initial="hidden" animate="show" exit="exit" className="col-start-1 row-start-1 max-w-[44rem] self-end">
       {stop.role ? (
         <div aria-hidden className="mb-3 overflow-hidden @3xl:mb-4">
-          <motion.p variants={row} className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-coral @3xl:text-[11.5px]">
+          <motion.p variants={row} className="text-[13px] text-coral @3xl:text-[13px]">
             {stop.role}
           </motion.p>
         </div>
       ) : null}
       <p
         aria-hidden
-        className="text-[clamp(30px,8.6cqw,42px)] leading-[1.04] tracking-[-0.01em] text-ivory @3xl:text-[clamp(44px,4.6cqw,76px)]"
+        className="text-[clamp(38px,11cqw,54px)] font-extralight uppercase leading-[0.95] text-ivory @3xl:text-[clamp(56px,5.8cqw,96px)]"
         style={{ fontFamily: SERIF }}
       >
         {stop.lines.map((line, i) => (
           <span key={line} className="block overflow-hidden pb-[0.08em]">
-            <motion.span variants={row} className={`block ${i === stop.lines.length - 1 ? 'italic text-coral' : ''}`}>
+            <motion.span variants={row} className={`block ${i === stop.lines.length - 1 ? 'text-ivory-2' : ''}`}>
               {line}
             </motion.span>
           </span>
@@ -768,7 +768,7 @@ function Lines({ stop, lead, cta }: { stop: JourneyStop; lead: number; cta?: Rea
         <div aria-hidden className="mt-3 overflow-hidden @3xl:mt-4">
           <motion.ul variants={row} className="flex flex-wrap gap-1.5">
             {stop.tags.map((t) => (
-              <li key={t} className="rounded-full border border-ivory/20 bg-black/25 px-2.5 py-1 font-mono text-[10.5px] text-ivory/85 backdrop-blur-sm">
+              <li key={t} className="rounded-none border border-ivory/20 bg-black/25 px-2.5 py-1 text-[13px] text-ivory/85 backdrop-blur-sm">
                 {t}
               </li>
             ))}
@@ -797,7 +797,7 @@ function TrailLine({ stops, progress, index, hint }: { stops: JourneyStop[]; pro
           <AnimatePresence initial={false}>
             <motion.span
               key={stops[index].place}
-              className="absolute inset-0 truncate font-medium uppercase tracking-[0.16em] text-ivory"
+              className="absolute inset-0 truncate font-display text-[19px] uppercase leading-none text-ivory"
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: '0%', opacity: 1 }}
               exit={{ y: '-100%', opacity: 0 }}
@@ -807,7 +807,7 @@ function TrailLine({ stops, progress, index, hint }: { stops: JourneyStop[]; pro
             </motion.span>
           </AnimatePresence>
         </span>
-        <span className="shrink-0 font-mono tabular-nums">
+        <span className="shrink-0 tabular-nums">
           <span className="text-ivory">{String(index + 1).padStart(2, '0')}</span> / {String(stops.length).padStart(2, '0')}
         </span>
       </div>
@@ -919,13 +919,13 @@ export function JourneyHero({ stops, start, title, startCta, endCta, hint = 'Scr
     return (
       <section data-journey aria-labelledby="journey-title" className="@container relative min-h-[100svh] w-full overflow-hidden" style={{ background: NIGHT }}>
         <h2 id="journey-title" className="sr-only">{title}</h2>
-        <img src={SCENE.src} alt={SCENE.alt} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: '50% 30%' }} />
+        <img src={SCENE.src} alt={SCENE.alt} className="absolute inset-0 h-full w-full object-cover [filter:grayscale(1)_contrast(1.05)_brightness(0.85)]" style={{ objectPosition: '50% 30%' }} />
         <Shade />
         <div ref={wrapRef} className="relative flex min-h-[100svh] flex-col justify-end px-5 pb-10 pt-28 @3xl:px-12 @3xl:pb-14">
           <ol className="grid gap-6 @3xl:grid-cols-2 @3xl:gap-x-16 @3xl:gap-y-8">
             {stops.map((s) => (
               <li key={s.place}>
-                <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-ivory/75">{s.place}</p>
+                <p className="text-[13px] text-ivory/75">{s.place}</p>
                 <p className="mt-2 max-w-[18em] text-balance text-[clamp(24px,7cqw,30px)] leading-[1.08] text-ivory @3xl:text-[clamp(28px,2.6cqw,40px)]" style={{ fontFamily: SERIF }}>
                   {s.lines.join(' ')}
                 </p>

@@ -13,7 +13,7 @@ interface WaProps {
 
 /** Primary conversion button. Always opens WhatsApp with the pre-filled mockup message. */
 export function WhatsAppButton({ label = 'Get Your Free Website Mockup', message, size = 'lg', className = '', magnetic = true }: WaProps) {
-  const pad = size === 'lg' ? 'h-14 pl-2 pr-6 text-[15px]' : 'h-11 pl-1.5 pr-4 text-sm'
+  const pad = size === 'lg' ? 'h-14 pl-2 pr-6 text-[20px]' : 'h-12 pl-1.5 pr-4 text-[18px]'
   const iconBox = size === 'lg' ? 'size-10' : 'size-8'
   const btn = (
     <a
@@ -21,10 +21,10 @@ export function WhatsAppButton({ label = 'Get Your Free Website Mockup', message
       target="_blank"
       rel="noopener noreferrer"
       onPointerMove={liquidPointer}
-      className={`btn-liquid group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-wa font-medium text-wa-ink shadow-[0_10px_40px_-10px_rgb(37_211_102/0.6)] transition-[transform,box-shadow] duration-300 ease-out hover:shadow-[0_14px_50px_-8px_rgb(37_211_102/0.75)] active:scale-[0.97] ${pad} ${className}`}
+      className={`btn-liquid group relative inline-flex items-center gap-3 overflow-hidden bg-wa font-display uppercase leading-none text-wa-ink transition-transform duration-300 ease-out active:scale-[0.97] ${pad} ${className}`}
     >
       <LiquidLayers />
-      <span className={`relative grid ${iconBox} place-items-center rounded-full bg-wa-ink text-wa transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:rotate-[-12deg]`}>
+      <span className={`relative grid ${iconBox} place-items-center bg-wa-ink text-wa transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:rotate-[-12deg]`}>
         <WhatsAppIcon className="size-[55%]" />
       </span>
       <span className="relative">{label}</span>

@@ -42,13 +42,13 @@ export function ForestBackdrop() {
   const smooth = useSpring(raw, { stiffness: 120, damping: 30, mass: 0.6 })
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#070908]">
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-ink">
       <motion.img
         src={SRC}
         crossOrigin="anonymous"
         alt=""
         decoding="async"
-        className="absolute left-1/2 top-0 h-auto max-w-none"
+        className="absolute left-1/2 top-0 h-auto max-w-none [filter:grayscale(1)_contrast(1.05)_brightness(0.8)]"
         style={{ width: `max(100vw, calc(100lvh * ${RATIO} * ${MIN_TALL}))`, x: '-50%', y: reduce ? raw : smooth, willChange: 'transform' }}
       />
       {/* smoked scrim: darker at the edges, lighter through the middle of the trail */}

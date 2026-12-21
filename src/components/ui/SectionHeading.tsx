@@ -13,14 +13,9 @@ export function SectionHeading({ id, eyebrow, title, intro, align = 'left' }: Pr
   const center = align === 'center'
   return (
     <div className={center ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}>
-      <Reveal>
-        <p className={`flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-coral ${center ? 'justify-center' : ''}`}>
-          <span className="h-px w-8 bg-coral/60" aria-hidden="true" />
-          {eyebrow}
-        </p>
-      </Reveal>
+      <span className="sr-only">{eyebrow}: </span>
       <Reveal delay={0.06}>
-        <h2 id={id} className="mt-5 text-balance text-[clamp(2.2rem,5.6vw,4.2rem)] font-medium leading-[1.02] tracking-[-0.035em]">
+        <h2 id={id} className="text-balance text-[clamp(2.75rem,7.4vw,5.75rem)] leading-[0.95]">
           {title}
         </h2>
       </Reveal>

@@ -20,7 +20,7 @@ const stops: JourneyStop[] = [
   },
   {
     place: 'K. J. Somaiya · B.Tech',
-    role: 'B.Tech, Computer Engineering · studying',
+    role: 'B.Tech, Information Technology · studying',
     from: 0.11,
     lines: ['Computer engineering', 'is where it took root.'],
     detail:
@@ -87,7 +87,7 @@ const photo: PortraitSource = { src: asset('/img/aarya-hero-wide.webp'), focus: 
 const GROUND = '#0b0d07' // sampled from the photo's edges
 
 const linkCls =
-  'inline-flex min-h-11 items-center gap-2 border-b border-current pb-0.5 font-mono text-[11.5px] uppercase tracking-[0.16em] transition-colors duration-300'
+  'inline-flex min-h-12 items-center border border-ivory/80 px-6 font-display text-[19px] uppercase leading-none transition-colors duration-300'
 
 export function Hero({ ready }: { ready: boolean }) {
   const reduced = !!useReducedMotion()
@@ -111,12 +111,12 @@ export function Hero({ ready }: { ready: boolean }) {
         }
         links={
           <>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-wa px-5 py-2.5 font-mono text-[11.5px] font-semibold uppercase tracking-[0.14em] text-wa-ink shadow-[0_8px_30px_-8px_rgba(37,211,102,0.6)] transition-colors duration-300 hover:bg-ivory hover:text-ink">
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2.5 bg-wa px-6 font-display text-[19px] uppercase leading-none text-wa-ink transition-colors duration-300 hover:bg-ivory hover:text-ink">
               <WhatsAppIcon className="size-4" aria-hidden />
               Get your free mockup
               <span className="sr-only">(opens WhatsApp)</span>
             </a>
-            <a href="#work" className={`${linkCls} text-ivory/85 hover:text-coral`}>
+            <a href="#work" className={`${linkCls} text-ivory hover:border-coral hover:text-coral`}>
               See the work
             </a>
           </>
@@ -129,7 +129,7 @@ export function Hero({ ready }: { ready: boolean }) {
       startCta={
         <div className="flex flex-col items-start gap-3">
           <WhatsAppButton />
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ivory/70">
+          <p className="text-[13px] text-ivory/70">
             Free homepage mockup in {site.mockupTurnaround} · No obligation
           </p>
         </div>

@@ -12,9 +12,9 @@ export function ProjectVisual({ project, compact = false, className = '' }: { pr
         <span className="size-2.5 rounded-full bg-white/15" />
         <span className="size-2.5 rounded-full bg-white/15" />
         <span className="size-2.5 rounded-full bg-white/15" />
-        <span className="ml-3 hidden h-5 flex-1 items-center rounded-md bg-white/5 px-2 font-mono text-[10px] text-white/60 sm:flex">{host}</span>
+        <span className="ml-3 hidden h-5 flex-1 items-center rounded-md bg-white/5 px-2 text-[13px] text-white/60 sm:flex">{host}</span>
         {project.preview && (
-          <span className="ml-auto rounded-full bg-coral/15 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-coral sm:ml-3">Interface preview</span>
+          <span className="ml-auto rounded-none bg-coral/15 px-2.5 py-0.5 text-[9px] text-coral sm:ml-3">Interface preview</span>
         )}
       </div>
       <div className="relative min-h-0 flex-1 rounded-b-2xl">

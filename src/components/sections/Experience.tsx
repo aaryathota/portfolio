@@ -41,7 +41,7 @@ const roles = [
   },
   {
     org: 'K. J. Somaiya College of Engineering',
-    role: 'B.Tech, Computer Engineering',
+    role: 'B.Tech, Information Technology',
     when: 'Studying',
     body: 'The engineering foundation under all of it: programming, data structures, databases and software design.',
     tags: ['Education'],
@@ -64,7 +64,7 @@ export function Experience() {
         <SectionHeading
           id="experience-title"
           eyebrow="Experience"
-          title={<>Where I’ve shipped, <span className="serif-em text-coral">and what it taught me.</span></>}
+          title={<>Where I’ve shipped, <span className="serif-em">and what it taught me.</span></>}
           intro="Consulting taught me to listen to the business. Client work taught me to deliver. Building my own products taught me everything in between."
         />
 
@@ -78,7 +78,7 @@ export function Experience() {
               <Reveal delay={i * 0.03}>
                 <div className="grid gap-3 lg:grid-cols-[0.9fr_1.4fr] lg:gap-12">
                   <div>
-                    {r.when && <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted">{r.when}</p>}
+                    {r.when && <p className="text-[13px] text-muted">{r.when}</p>}
                     <h3 className="mt-1 text-xl font-medium tracking-[-0.02em] sm:text-2xl">{r.org}</h3>
                     <p className="serif-em mt-1 text-lg text-coral-soft">{r.role}</p>
                   </div>
@@ -86,7 +86,7 @@ export function Experience() {
                     <p className="text-pretty leading-relaxed text-muted">{r.body}</p>
                     <ul className="mt-4 flex flex-wrap gap-1.5">
                       {r.tags.map((t) => (
-                        <li key={t} className="rounded-full border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ivory/70">
+                        <li key={t} className="rounded-none border border-line px-3 py-1 text-[13px] text-ivory/70">
                           {t}
                         </li>
                       ))}
@@ -101,13 +101,13 @@ export function Experience() {
         <div className="mt-28">
           <SectionHeading
             eyebrow="How I work"
-            title={<>An engineer’s discipline, <span className="serif-em text-coral">a designer’s eye.</span></>}
+            title={<>An engineer’s discipline, <span className="serif-em">a designer’s eye.</span></>}
           />
           <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {approach.map((a, i) => (
               <Reveal key={a.n} delay={i * 0.04} className="h-full">
                 <div className="h-full bg-ink-2 p-7 transition-colors duration-500 hover:bg-surface-2 sm:p-8">
-                  <span className="font-mono text-xs text-muted">{a.n}</span>
+                  <span className="text-[13px] text-muted">{a.n}</span>
                   <h3 className="mt-6 text-xl font-medium tracking-[-0.02em]">{a.t}</h3>
                   <p className="mt-3 leading-relaxed text-muted">{a.b}</p>
                 </div>

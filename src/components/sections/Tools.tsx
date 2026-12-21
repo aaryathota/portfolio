@@ -10,7 +10,7 @@ export function Tools() {
         <SectionHeading
           id="tools-title"
           eyebrow="Tools I use"
-          title={<>Modern, proven tools — <span className="serif-em text-coral">chosen for your project.</span></>}
+          title={<>Modern, proven tools — <span className="serif-em">chosen for your project.</span></>}
           intro="You don’t need to know any of these. They’re here so you know your project is built on solid, current technology."
         />
         <motion.div
@@ -22,10 +22,10 @@ export function Tools() {
         >
           {toolGroups.map((g) => (
             <motion.div key={g.label} variants={rise} className="rounded-3xl border border-line bg-ink-2 p-6">
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-coral">{g.label}</h3>
+              <h3 className="text-[13px] text-coral">{g.label}</h3>
               <ul className="mt-4 flex flex-wrap gap-1.5">
                 {g.items.map((t) => (
-                  <li key={t} className="rounded-full border border-line px-3 py-1.5 text-sm text-ivory/85 transition-colors hover:border-ivory/30">{t}</li>
+                  <li key={t} className="rounded-none border border-line px-3 py-1.5 text-sm text-ivory/85 transition-colors hover:border-ivory/30">{t}</li>
                 ))}
               </ul>
             </motion.div>

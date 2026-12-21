@@ -9,7 +9,7 @@ export function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="px-4 py-24 sm:px-8 sm:py-32">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-        <SectionHeading id="faq-title" eyebrow="FAQ" title={<>Questions <span className="serif-em text-coral">business owners ask.</span></>} />
+        <SectionHeading id="faq-title" eyebrow="FAQ" title={<>Questions <span className="serif-em">business owners ask.</span></>} />
         <Reveal>
           <ul className="border-t border-line">
             {faqs.map((f, i) => {

@@ -36,7 +36,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
               animate={{ y: '0%' }}
               exit={{ y: '-110%' }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif text-5xl italic sm:text-7xl"
+              className="font-display text-5xl sm:text-7xl"
             >
               Aarya Thota
             </motion.p>

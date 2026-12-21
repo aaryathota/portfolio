@@ -33,7 +33,7 @@ export function Work() {
         <SectionHeading
           id="work-title"
           eyebrow="Selected work"
-          title={<>Real projects, <span className="serif-em text-coral">built end-to-end.</span></>}
+          title={<>Real projects, <span className="serif-em">built end-to-end.</span></>}
           intro="Websites for businesses, internal software for a U.S. law firm, and AI products. Each one designed, built and shipped by me."
         />
 
@@ -41,33 +41,33 @@ export function Work() {
           {projects.map((p, i) => (
             <StackingCardItem key={p.slug} index={i} className="pb-6 sm:pb-10">
               <article
-                className="group relative overflow-hidden rounded-[28px] border border-line bg-[rgb(10_12_11/0.9)] p-4 backdrop-blur-xl sm:p-6 lg:p-8"
+                className="group relative overflow-hidden rounded-none border border-line bg-[rgb(10_12_11/0.9)] p-4 backdrop-blur-xl sm:p-6 lg:p-8"
                 style={{ backgroundImage: `radial-gradient(120% 80% at 100% 0%, rgb(205 219 166 / 0.07), transparent 55%)` }}
               >
                 <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
                   <div className="flex flex-col">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
-                      <span className="rounded-full border border-line px-3 py-1 text-xs text-muted">{p.category}</span>
+                      <span className="text-[13px] text-muted">{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
+                      <span className="rounded-none border border-line px-3 py-1 text-xs text-muted">{p.category}</span>
                     </div>
                     <h3 className="mt-6 text-3xl font-medium tracking-tight sm:text-4xl lg:mt-10"><MaskLine>{p.name}</MaskLine></h3>
                     <Reveal delay={0.1} y={14}><p className="mt-1.5 text-sm text-muted">{p.client}</p></Reveal>
-                    <p className="mt-5 font-serif text-2xl leading-snug sm:text-[28px]"><MaskLine delay={0.12}>{p.headline}</MaskLine></p>
+                    <p className="mt-5 font-display text-2xl leading-snug sm:text-[28px]"><MaskLine delay={0.12}>{p.headline}</MaskLine></p>
                     <Reveal delay={0.22} y={18}><p className="mt-4 hidden text-[15px] leading-relaxed text-muted sm:block">{p.summary}</p></Reveal>
                     <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
                       {p.stack.slice(0, 5).map((s) => (
-                        <li key={s} className="rounded-full bg-ivory/5 px-2.5 py-1 font-mono text-[11px] text-ivory/70">{s}</li>
+                        <li key={s} className="rounded-none bg-ivory/5 px-2.5 py-1 text-[13px] text-ivory/70">{s}</li>
                       ))}
                     </ul>
                     <div className="mt-6 flex flex-wrap items-center gap-2 lg:mt-auto lg:pt-8">
                       <Link
                         to={`/work/${p.slug}`}
-                        className="t-learn inline-flex h-11 items-center gap-2 rounded-full bg-ivory px-5 text-sm font-medium text-ink transition-transform active:scale-95"
+                        className="t-learn inline-flex h-11 items-center gap-2 rounded-none bg-ivory px-5 text-sm font-medium text-ink transition-transform active:scale-95"
                       >
                         View case study <LearnChevron />
                       </Link>
                       {p.repo && (
-                        <a href={p.repo} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm text-muted transition-colors hover:text-ivory">
+                        <a href={p.repo} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-none px-4 text-sm text-muted transition-colors hover:text-ivory">
                           <GithubIcon className="size-4" /> Code
                         </a>
                       )}
@@ -85,7 +85,7 @@ export function Work() {
         {/* More projects */}
         <div className="mt-6">
           <Reveal>
-            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">More projects</h3>
+            <h3 className="text-[13px] text-muted">More projects</h3>
           </Reveal>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {moreProjects.map((m, i) => {
@@ -99,7 +99,7 @@ export function Work() {
                     {m.repo && <ArrowUpRight className="size-4 text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ivory" />}
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-muted">{m.body}</p>
-                  <p className="mt-4 font-mono text-[11px] text-ivory/50">{m.stack.join(' · ')}</p>
+                  <p className="mt-4 text-[13px] text-ivory/50">{m.stack.join(' · ')}</p>
                 </>
               )
               return (

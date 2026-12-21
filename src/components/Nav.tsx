@@ -42,12 +42,12 @@ export function Nav() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <nav
         aria-label="Main"
-        className={`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border pl-4 pr-1.5 transition-all duration-500 ease-[var(--ease-smooth)] ${
+        className={`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-none border pl-4 pr-1.5 transition duration-500 ease-[var(--ease-smooth)] ${
           scrolled || open ? 'border-line bg-ink/75 backdrop-blur-xl' : 'border-transparent bg-transparent'
         }`}
       >
         <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5">
-          <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-ivory font-serif text-lg italic leading-none text-ink">a</span>
+          <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-ivory font-display text-lg leading-none text-ink">a</span>
           <span className="text-[15px] font-medium tracking-tight">{site.name}<span className="sr-only">, home</span></span>
         </Link>
 
@@ -67,7 +67,7 @@ export function Nav() {
                 onClick={() => go(l.id)}
                 onPointerEnter={() => setHover(l.id)}
                 onFocus={() => setHover(l.id)}
-                className="relative rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:text-ivory focus-visible:text-ivory"
+                className="relative rounded-none px-3.5 py-2 text-sm text-muted transition-colors hover:text-ivory focus-visible:text-ivory"
               >
                 {l.label}
               </button>
@@ -81,7 +81,7 @@ export function Nav() {
             target="_blank"
             rel="noopener noreferrer"
             onPointerMove={liquidPointer}
-            className="btn-liquid relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-full bg-wa pl-3 pr-4 text-sm font-medium text-wa-ink transition-transform active:scale-95"
+            className="btn-liquid relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-none bg-wa pl-3 pr-4 text-sm font-medium text-wa-ink transition-transform active:scale-95"
           >
             <LiquidLayers />
             <WhatsAppIcon className="relative size-[18px]" />
@@ -113,8 +113,8 @@ export function Nav() {
               {links.map((l, i) => (
                 <motion.li key={l.id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i }}>
                   <button onClick={() => go(l.id)} className="flex w-full items-baseline justify-between rounded-2xl px-4 py-3.5 text-left">
-                    <span className="font-serif text-3xl">{l.label}</span>
-                    <span className="font-mono text-xs text-muted">0{i + 1}</span>
+                    <span className="font-display text-3xl">{l.label}</span>
+                    <span className="text-[13px] text-muted">0{i + 1}</span>
                   </button>
                 </motion.li>
               ))}

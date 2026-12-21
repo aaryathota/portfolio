@@ -94,7 +94,7 @@ export const trust = [
   'Full-Stack Intern · Runtime Solutions',
   'Founder website · P.Sonkar House of Ventures',
   'UI/UX design · Impactshaala',
-  'B.Tech Computer Engineering · KJ Somaiya',
+  'B.Tech Information Technology · KJ Somaiya',
 ]
 
 export const toolGroups = [

@@ -507,7 +507,7 @@ export function LiquidPortraitHero(p: LiquidPortraitHeroProps) {
         animate={go ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
         transition={{ duration: 1.4, delay: 0.1, ease }}
       >
-        <motion.div className="absolute inset-x-0 -top-[6%] h-[112%]" style={reduced ? undefined : { y: imageY }}>
+        <motion.div className="absolute inset-x-0 -top-[6%] h-[112%] [filter:grayscale(1)_contrast(1.1)_brightness(0.9)]" style={reduced ? undefined : { y: imageY }}>
           <LiquidStage source={p.photo} alt={p.alt} reduced={reduced} />
         </motion.div>
       </motion.div>
@@ -527,7 +527,7 @@ export function LiquidPortraitHero(p: LiquidPortraitHeroProps) {
       />
 
       <div className="relative mx-auto grid w-full max-w-[100rem] gap-6 px-5 pt-[6.5rem] md:grid-cols-[1fr_minmax(0,30rem)] md:gap-10 md:px-10 md:pt-28">
-        <h1 id={p.titleId} className="font-serif text-[clamp(38px,10vw,46px)] font-normal leading-[0.98] tracking-[-0.015em] text-ivory md:text-[clamp(40px,3.6vw,60px)]">
+        <h1 id={p.titleId} className="text-[clamp(52px,15vw,68px)] leading-[0.92] text-ivory md:text-[clamp(64px,6vw,104px)]">
           <span className="sr-only">{p.srTitle}</span>
           {p.lines.map((line, i) => (
             <span key={i} aria-hidden className="block overflow-hidden pb-[0.06em]">
@@ -563,7 +563,7 @@ export function LiquidPortraitHero(p: LiquidPortraitHeroProps) {
               y="229"
               textLength="1000"
               lengthAdjust="spacingAndGlyphs"
-              style={{ font: '900 316px var(--font-sans)', letterSpacing: '-0.02em' }}
+              style={{ font: '900 316px var(--font-poster)', letterSpacing: '-0.02em' }}
             >
               {p.name}
             </text>
