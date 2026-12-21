@@ -123,7 +123,7 @@ export default function CaseStudy() {
         )}
 
         <Reveal className="mt-24">
-          <div className="rounded-none border border-coral/25 bg-[linear-gradient(135deg,rgb(255_255_255/0.014),transparent_70%)] p-8 text-center sm:p-14">
+          <div className="rounded-none border border-line bg-surface p-8 text-center sm:p-14">
             <h2 className="mx-auto max-w-2xl text-balance text-[clamp(2rem,4.6vw,3.4rem)] leading-[0.95]">
               Want something like this <span className="serif-em">for your business?</span>
             </h2>

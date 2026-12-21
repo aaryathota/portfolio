@@ -44,7 +44,7 @@ export function Process() {
                 </span>
                 <h3 className="text-xl font-medium tracking-tight">{s.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{s.body}</p>
-                {i === 1 && <p className="t-shimmer mt-3 text-[13px]" data-text="Free · no obligation">Free · no obligation</p>}
+                {i === 1 && <p className="mt-3 text-[13px] text-coral">Free · no obligation</p>}
               </li>
             ))}
           </ol>

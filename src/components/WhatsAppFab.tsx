@@ -25,19 +25,17 @@ export function WhatsAppFab() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp about a free website mockup"
-          initial={{ opacity: 0, y: 24, scale: 0.9 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 24, scale: 0.9 }}
-          transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 flex h-14 items-center gap-3 rounded-none bg-wa pl-2 pr-5 font-medium text-wa-ink shadow-[0_12px_40px_-8px_rgb(37_211_102/0.65)] sm:right-6 sm:bottom-6 sm:pr-2 sm:hover:pr-5"
+          exit={{ opacity: 0, y: 12 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          whileTap={{ scale: 0.97 }}
+          className="group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 flex h-14 items-center gap-3 rounded-none bg-wa pl-2 pr-5 font-display uppercase leading-none text-wa-ink shadow-[0_12px_32px_-12px_rgb(0_0_0/0.6)] transition-colors duration-300 hover:bg-ivory hover:text-ink sm:right-6 sm:bottom-6"
         >
-          <span className="relative grid size-10 place-items-center rounded-full bg-wa-ink text-wa">
+          <span className="relative grid size-10 place-items-center bg-wa-ink text-wa">
             <WhatsAppIcon className="size-5" />
-            <span className="pulse-dot absolute right-0 top-0 size-2.5 rounded-full text-wa" />
           </span>
-          <span className="text-[15px] max-sm:text-sm sm:max-w-0 sm:overflow-hidden sm:whitespace-nowrap sm:transition-[max-width] sm:duration-500 sm:group-hover:max-w-56">
+          <span className="whitespace-nowrap text-[19px] max-sm:text-[17px]">
             <span className="sm:hidden">Free mockup</span><span className="max-sm:hidden">Free mockup on WhatsApp</span>
           </span>
         </motion.a>

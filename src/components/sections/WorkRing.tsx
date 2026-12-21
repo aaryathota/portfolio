@@ -106,7 +106,7 @@ function RingTile({ tile, i, p, sw, sh }: { tile: Tile; i: number; p: MotionValu
   const label = tile.kind === 'shot' ? `${tile.label} case study` : `${tile.label}, ${tile.sub}`
   return tile.to ? (
     <motion.div style={style} className={cls}>
-      <Link to={tile.to} aria-label={label} className="block size-full transition-transform duration-500 group-hover:scale-110">
+      <Link to={tile.to} aria-label={label} className="block size-full transition-opacity duration-300 group-hover:opacity-80">
         {inner}
       </Link>
     </motion.div>
@@ -174,7 +174,7 @@ export function WorkRing() {
                 <p className="mt-4 text-balance font-display text-[clamp(30px,3.8vw,58px)] leading-[1.02] tracking-[-0.01em] text-ivory">
                   {hl.title[0]}
                   <br />
-                  <span className="italic text-coral">{hl.title[1]}</span>
+                  <span className="text-ivory-2">{hl.title[1]}</span>
                 </p>
               </motion.div>
             </AnimatePresence>

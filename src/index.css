@@ -133,26 +133,6 @@ body { font-family: var(--font-sans); overflow-x: clip; }
   100% { transform: translateY(200%); }
 }
 
-/* ── Liquid pill buttons (ui/Liquid.tsx) ─────────────────────────── */
-.btn-liquid { isolation: isolate; }
-.btn-liquid .liquid-body {
-  position: absolute; left: 50%; top: 115%; z-index: 0;
-  width: max(260%, 220px); aspect-ratio: 1; translate: -50% 0;
-  border-radius: 43%;
-  background: color-mix(in oklab, var(--color-ivory) 42%, transparent);
-  transition: top 0.9s var(--ease-out-expo);
-  animation: liquid-spin 5s linear infinite paused;
-  pointer-events: none;
-}
-.btn-liquid:hover .liquid-body,
-.btn-liquid:focus-visible .liquid-body { top: -30%; animation-play-state: running; }
-.btn-liquid .liquid-glint {
-  position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
-  background: radial-gradient(90px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-ivory) 45%, transparent), transparent 70%);
-  opacity: 0; transition: opacity 0.35s ease;
-}
-.btn-liquid:hover .liquid-glint { opacity: 1; }
-@keyframes liquid-spin { to { rotate: 360deg; } }
 @media (prefers-reduced-motion: reduce) {
   .btn-liquid .liquid-body { animation: none; }
 }

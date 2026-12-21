@@ -41,8 +41,7 @@ export function Work() {
           {projects.map((p, i) => (
             <StackingCardItem key={p.slug} index={i} className="pb-6 sm:pb-10">
               <article
-                className="group relative overflow-hidden rounded-none border border-line bg-[rgb(10_12_11/0.9)] p-4 backdrop-blur-xl sm:p-6 lg:p-8"
-                style={{ backgroundImage: `radial-gradient(120% 80% at 100% 0%, rgb(205 219 166 / 0.07), transparent 55%)` }}
+                className="group relative overflow-hidden rounded-none border border-line bg-surface p-4 sm:p-6 lg:p-8"
               >
                 <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
                   <div className="flex flex-col">

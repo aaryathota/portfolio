@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { site, whatsappLink } from '../config/site'
 import { WhatsAppIcon } from './ui/icons'
-import { LiquidLayers, liquidPointer } from './ui/Liquid'
 import { scrollToId } from '../lib/scroll'
 
 const links = [
@@ -43,7 +42,7 @@ export function Nav() {
       <nav
         aria-label="Main"
         className={`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-none border pl-4 pr-1.5 transition duration-500 ease-[var(--ease-smooth)] ${
-          scrolled || open ? 'border-line bg-ink/75 backdrop-blur-xl' : 'border-transparent bg-transparent'
+          scrolled || open ? 'border-line bg-ink/95' : 'border-transparent bg-transparent'
         }`}
       >
         <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5">
@@ -80,10 +79,8 @@ export function Nav() {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            onPointerMove={liquidPointer}
-            className="btn-liquid relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-none bg-wa pl-3 pr-4 text-sm font-medium text-wa-ink transition-transform active:scale-95"
+            className="relative inline-flex h-11 items-center gap-2 bg-wa pl-3 pr-4 font-display text-[18px] uppercase leading-none text-wa-ink transition-[transform,background-color,color] duration-300 hover:bg-ivory hover:text-ink active:scale-[0.97]"
           >
-            <LiquidLayers />
             <WhatsAppIcon className="relative size-[18px]" />
             <span className="relative hidden min-[380px]:inline">WhatsApp me</span>
           </a>
@@ -107,7 +104,7 @@ export function Nav() {
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             exit={{ opacity: 0, y: -12, filter: 'blur(8px)' }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto mt-2 max-w-6xl rounded-3xl border border-line bg-ink/95 p-3 backdrop-blur-xl md:hidden"
+            className="mx-auto mt-2 max-w-6xl rounded-3xl border border-line bg-ink p-3 md:hidden"
           >
             <ul>
               {links.map((l, i) => (
