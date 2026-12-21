@@ -1,171 +1,152 @@
-import { useLayoutEffect, useRef } from 'react'
-import { gsap } from 'gsap'
-import { ArrowDown, MapPin } from 'lucide-react'
-import { site } from '../../config/site'
-import { asset } from '../../lib/asset'
+import { site, whatsappLink } from '../../config/site'
 import { WhatsAppButton } from '../ui/Buttons'
-import { TiltCard } from '../ui/TiltCard'
-import { LearnChevron } from '../ui/icons'
-import { scrollToId } from '../../lib/scroll'
+import { WhatsAppIcon } from '../ui/icons'
+import { ArrowUpRight } from 'lucide-react'
+import { useReducedMotion } from 'framer-motion'
+import { asset } from '../../lib/asset'
+import { GooButton, JourneyHero, type JourneyStop } from '../ui/JourneyHero'
+import { LiquidPortraitHero, type PortraitSource } from '../ui/LiquidPortraitHero'
 
-const lines = [
-  <>I build websites</>,
-  <>that turn visitors</>,
-  <>into <span className="serif-em text-coral">customers.</span></>,
+// Aarya's real path, told as stops on a trail. Facts only (see Experience.tsx);
+// the order of the three undated roles is the order they appear on the résumé.
+const stops: JourneyStop[] = [
+  {
+    place: `Start · ${site.location.split(',').pop()?.trim()}`,
+    role: 'Web developer · websites, web apps, AI tools',
+    from: 0,
+    lines: ['Design, code and AI,', 'built end to end.'],
+    detail:
+      'I’m Aarya. I take an idea from the first sketch to a fast, live website, web app or AI tool that turns visitors into customers. Scroll to walk the path that got me here.',
+    cta: 'start',
+  },
+  {
+    place: 'K. J. Somaiya · B.Tech',
+    role: 'B.Tech, Computer Engineering · studying',
+    from: 0.11,
+    lines: ['Computer engineering', 'is where it took root.'],
+    detail:
+      'The engineering foundation under everything I build: programming, data structures, databases and software design. I study here alongside real client and product work.',
+    tags: ['Programming', 'Data structures', 'Databases', 'Software design'],
+  },
+  {
+    place: 'Impactshaala · UI/UX',
+    role: 'UI/UX Designer',
+    from: 0.22,
+    lines: ['Designing interfaces first,', 'so I design before I code.'],
+    detail:
+      'Designing user interfaces is where my habit comes from: I design the key screens first, so we agree on the experience before anything is built.',
+    tags: ['UI/UX', 'Interface design'],
+  },
+  {
+    place: 'P.Sonkar House of Ventures',
+    role: 'Freelance · founder website & admin panel',
+    from: 0.33,
+    lines: ['A founder’s website', 'he can edit himself.'],
+    detail:
+      'A multi-page site for a founder running several ventures, with an admin panel that lets him edit and publish every page himself, plus enquiries stored in Supabase.',
+    tags: ['React', 'Supabase', 'GSAP', 'Admin panel'],
+  },
+  {
+    place: 'Deloitte India · SAP',
+    role: 'Business Analyst & Technology Intern · SAP Deployment Cell',
+    from: 0.45,
+    lines: ['Deloitte taught me to start', 'from the business goal.'],
+    detail:
+      'In Deloitte’s SAP practice I turned business requirements into clear technical plans. Since then, every project I take on starts with the goal, not the technology.',
+    tags: ['Requirements', 'SAP', 'Analysis'],
+  },
+  {
+    place: 'TeamFlint · U.S. law firm',
+    role: 'Full-Stack Developer · paid contract · Law Offices of Mary Kennedy, Illinois',
+    from: 0.57,
+    lines: ['Flint turns a law firm’s calls', 'into structured transcripts.'],
+    detail:
+      'I delivered Flint, an internal system that turns the firm’s daily client calls into transcripts stored in a structured database. I owned the AWS infrastructure, the API, the front-end UI and the database integration. It is now part of the firm’s daily workflow.',
+    tags: ['AWS', 'REST API', 'Database', 'Front end'],
+  },
+  {
+    place: 'Runtime Solutions · now',
+    role: 'Full-Stack Developer Intern · Nov 2026 – now',
+    from: 0.69,
+    lines: ['Full-stack, every day,', 'inside a product team.'],
+    detail:
+      'My current role: full-stack development, day to day, inside a working product team. Alongside it, I design and build websites and web apps for businesses.',
+    tags: ['Full stack', 'Product team', 'Current'],
+  },
+  {
+    place: 'Next stop',
+    role: 'Free homepage mockup · no obligation',
+    from: 0.8,
+    lines: ['Your website', 'could be the next stop.'],
+    detail: `Tell me about your business on WhatsApp and I’ll design a free homepage mockup in ${site.mockupTurnaround}. No obligation.`,
+    cta: 'end',
+  },
 ]
 
+// The hero portrait: an AI-edited version of a real photo of Aarya.
+const photo: PortraitSource = { src: asset('/img/aarya-hero-wide.webp'), focus: [0.5, 0.42] }
+const GROUND = '#0b0d07' // sampled from the photo's edges
+
+const crafts = ['Websites', 'Web apps', 'AI tools', 'UI/UX design', 'Full stack', 'React', 'Supabase', 'AWS']
+
 export function Hero({ ready }: { ready: boolean }) {
-  const root = useRef<HTMLElement>(null)
-
-  useLayoutEffect(() => {
-    const el = root.current
-    if (!el) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const ctx = gsap.context(() => {
-      if (reduce) return
-      gsap.set('[data-line] > span', { yPercent: 110, rotate: 2 })
-      gsap.set('[data-fade]', { opacity: 0, y: 18 })
-      gsap.set('[data-portrait]', { clipPath: 'inset(100% 0% 0% 0% round 28px)' })
-      gsap.set('[data-chip]', { opacity: 0, scale: 0.8 })
-    }, el)
-    return () => ctx.revert()
-  }, [])
-
-  useLayoutEffect(() => {
-    const el = root.current
-    if (!el || !ready) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
-      tl.to('[data-line] > span', { yPercent: 0, rotate: 0, duration: 1.3, stagger: 0.11 })
-        .to('[data-portrait]', { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.4, ease: 'expo.inOut' }, 0.05)
-        .to('[data-fade]', { opacity: 1, y: 0, duration: 1, stagger: 0.08 }, 0.45)
-        .to('[data-chip]', { opacity: 1, scale: 1, duration: 0.9, stagger: 0.1, ease: 'back.out(1.6)' }, 0.9)
-
-      // Gentle parallax on the portrait while scrolling out of the hero.
-      gsap.to('[data-parallax]', {
-        yPercent: 12,
-        ease: 'none',
-        scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true },
-      })
-    }, el)
-    return () => ctx.revert()
-  }, [ready])
-
-  // Cursor-following light (desktop only; CSS variables, no re-renders).
-  const onMove = (e: React.PointerEvent) => {
-    if (e.pointerType !== 'mouse' || !root.current) return
-    const r = root.current.getBoundingClientRect()
-    root.current.style.setProperty('--mx', `${e.clientX - r.left}px`)
-    root.current.style.setProperty('--my', `${e.clientY - r.top}px`)
-  }
-
+  const reduced = !!useReducedMotion()
   return (
-    <section
-      ref={root}
-      onPointerMove={onMove}
-      aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden px-5 pb-20 pt-28 sm:px-8 sm:pt-36 lg:min-h-[100svh] lg:pb-16"
-    >
-      {/* Background lighting */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="glow-drift absolute -right-[20%] -top-[30%] h-[80vh] w-[80vh] rounded-full bg-[radial-gradient(closest-side,rgb(255_106_61/0.35),transparent)] blur-2xl" />
-        <div className="glow-drift absolute -left-[25%] bottom-[-35%] h-[70vh] w-[70vh] rounded-full bg-[radial-gradient(closest-side,rgb(63_184_175/0.16),transparent)] blur-2xl [animation-delay:-9s]" />
-        <div className="absolute inset-0 hidden bg-[radial-gradient(500px_circle_at_var(--mx,70%)_var(--my,30%),rgb(243_238_228/0.06),transparent_60%)] md:block" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgb(243_238_228/0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgb(243_238_228/0.04)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,black,transparent)]" />
-      </div>
-
-      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.35fr_0.75fr] lg:gap-14">
-        <div>
-          <div data-fade className="mb-7 flex flex-wrap items-center gap-2.5">
-            {site.available && (
-              <span className="inline-flex items-center gap-2 rounded-full border border-wa/30 bg-wa/10 py-1.5 pl-2.5 pr-3.5 text-[13px] text-ivory">
-                <span className="pulse-dot relative size-2 rounded-full bg-wa text-wa" />
-                Taking on new projects
-              </span>
-            )}
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-line py-1.5 pl-2.5 pr-3.5 text-[13px] text-muted">
-              <MapPin className="size-3.5" aria-hidden="true" />
-              {site.location}
-            </span>
-          </div>
-
-          <h1 id="hero-title" className="text-[clamp(2.75rem,8.4vw,5.1rem)] font-medium leading-[0.98] tracking-[-0.045em]">
-            {lines.map((l, i) => (
-              <span key={i} data-line className="line-mask lg:whitespace-nowrap">
-                <span>{l}</span>
-              </span>
-            ))}
-          </h1>
-
-          <p data-fade className="mt-7 max-w-xl text-pretty text-lg leading-relaxed text-muted sm:text-xl">
-            Custom websites, web apps and AI tools for businesses that want more enquiries — not just a nicer homepage.
-            Designed and built end-to-end by <span className="text-ivory">{site.name}</span>.
-          </p>
-
-          <div data-fade className="mt-9 flex flex-wrap items-center gap-3">
-            <WhatsAppButton />
-            <button
-              onClick={() => scrollToId('work')}
-              className="t-learn group inline-flex h-14 items-center gap-2 rounded-full px-5 text-[15px] font-medium text-ivory underline-offset-4 hover:underline"
-            >
-              Explore my work <LearnChevron />
-            </button>
-          </div>
-          <p data-fade className="mt-4 font-mono text-xs uppercase tracking-[0.14em] text-muted">
+    <>
+      <LiquidPortraitHero
+        photo={photo}
+        ground={GROUND}
+        alt={`Portrait of ${site.name}`}
+        start={ready}
+        reduced={reduced}
+        titleId="hero-title"
+        lines={[
+          <>Websites, web apps and AI tools,</>,
+          <>
+            built to bring your business <span className="font-serif font-normal italic">customers</span>.
+          </>,
+        ]}
+        badge={
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1.5 pl-1.5 pr-4 backdrop-blur-md">
+            <span className="grid h-6 place-items-center rounded-full bg-coral px-2 font-mono text-[10px] font-bold text-ink">Free</span>
+            <span className="text-[12.5px] text-white/85">Homepage mockup in {site.mockupTurnaround}</span>
+          </span>
+        }
+        cta={
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex min-h-12 items-center gap-2.5 rounded-[10px] bg-white px-6 py-3 text-[14px] font-medium text-neutral-950 transition-colors duration-300 hover:bg-wa focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            <WhatsAppIcon className="size-[18px] text-[#128c4b] transition-colors duration-300 group-hover:text-neutral-950" aria-hidden />
+            Get Your Free Website Mockup
+            <ArrowUpRight
+              className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+              aria-hidden
+            />
+            <span className="sr-only">(opens WhatsApp)</span>
+          </a>
+        }
+        note={<p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-white/65">No obligation · Scroll to walk my path</p>}
+        crafts={crafts}
+        monogram="AT"
+        corner={site.location.split(',').pop()?.trim() ?? ''}
+      />
+      <JourneyHero
+      stops={stops}
+      start={ready}
+      title={`${site.name}: web developer in Mumbai building websites, web apps and AI tools that turn visitors into customers`}
+      startCta={
+        <div className="flex flex-col items-start gap-3">
+          <WhatsAppButton />
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ivory/70">
             Free homepage mockup in {site.mockupTurnaround} · No obligation
           </p>
         </div>
-
-        {/* Portrait */}
-        <div className="relative mx-auto w-full max-w-[22rem] lg:max-w-none">
-          <div data-parallax>
-            <TiltCard max={8} cardClassName="!rounded-[28px]">
-              <div data-portrait className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-surface">
-                <img
-                  src={asset('img/aarya-portrait.webp')}
-                  srcSet={`${asset('img/aarya-portrait-sm.webp')} 440w, ${asset('img/aarya-portrait.webp')} 880w`}
-                  sizes="(min-width: 1024px) 400px, 88vw"
-                  alt="Aarya Thota, freelance web developer, seated in a white shirt"
-                  width={880}
-                  height={1085}
-                  fetchPriority="high"
-                  className="size-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
-                <div className="absolute inset-x-5 bottom-5 flex items-end justify-between">
-                  <div>
-                    <p className="font-serif text-3xl italic leading-none">Aarya Thota</p>
-                    <p className="mt-1.5 text-sm text-ivory/75">Web developer · Mumbai</p>
-                  </div>
-                </div>
-              </div>
-            </TiltCard>
-          </div>
-
-          <div data-chip className="absolute -left-4 top-10 hidden rounded-2xl border border-line bg-ink/80 px-4 py-3 shadow-2xl backdrop-blur-md sm:block lg:-left-14">
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">From idea to launch</p>
-            <p className="mt-1 text-sm">Design → Build → Deploy</p>
-          </div>
-          <div data-chip className="absolute -right-3 bottom-24 hidden rounded-2xl border border-line bg-ink/80 px-4 py-3 shadow-2xl backdrop-blur-md sm:block lg:-right-8">
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Delivered for</p>
-            <p className="mt-1 text-sm">A U.S. law firm 🇺🇸</p>
-          </div>
-        </div>
-      </div>
-
-      <button
-        data-fade
-        onClick={() => scrollToId('work')}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-muted lg:flex"
-        aria-label="Scroll to selected work"
-      >
-        <span className="font-mono uppercase tracking-[0.2em]">Scroll</span>
-        <span className="relative h-10 w-px overflow-hidden bg-line">
-          <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_1.8s_ease-in-out_infinite] bg-ivory" />
-        </span>
-        <ArrowDown className="sr-only" />
-      </button>
-    </section>
+      }
+      endCta={<GooButton label="Get Your Free Website Mockup" href={whatsappLink()} external />}
+    />
+    </>
   )
 }

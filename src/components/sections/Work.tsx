@@ -2,10 +2,29 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { projects, moreProjects } from '../../data/projects'
 import StackingCards, { StackingCardItem } from '../ui/StackingCards'
-import { ProjectVisual } from '../ProjectVisual'
+import { motion, useReducedMotion } from 'framer-motion'
+import { ProjectScene } from '../ProjectScene'
+import { EASE } from '../../lib/motion'
 import { Reveal } from '../ui/Reveal'
 import { GithubIcon, LearnChevron } from '../ui/icons'
 import { SectionHeading } from '../ui/SectionHeading'
+
+/** A line of type that rises out of its own mask when it scrolls into view. */
+function MaskLine({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
+  const reduce = useReducedMotion()
+  return (
+    <span className={`line-mask ${className}`}>
+      <motion.span
+        initial={reduce ? false : { y: '105%', rotate: 2 }}
+        whileInView={{ y: '0%', rotate: 0 }}
+        viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+        transition={{ duration: 1, ease: EASE, delay }}
+      >
+        {children}
+      </motion.span>
+    </span>
+  )
+}
 
 export function Work() {
   return (
@@ -22,8 +41,8 @@ export function Work() {
           {projects.map((p, i) => (
             <StackingCardItem key={p.slug} index={i} className="pb-6 sm:pb-10">
               <article
-                className="group relative overflow-hidden rounded-[28px] border border-line bg-surface p-4 sm:p-6 lg:p-8"
-                style={{ backgroundImage: `radial-gradient(120% 80% at 100% 0%, ${p.accent}22, transparent 55%)` }}
+                className="group relative overflow-hidden rounded-[28px] border border-line bg-[rgb(10_12_11/0.9)] p-4 backdrop-blur-xl sm:p-6 lg:p-8"
+                style={{ backgroundImage: `radial-gradient(120% 80% at 100% 0%, rgb(205 219 166 / 0.07), transparent 55%)` }}
               >
                 <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
                   <div className="flex flex-col">
@@ -31,10 +50,10 @@ export function Work() {
                       <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
                       <span className="rounded-full border border-line px-3 py-1 text-xs text-muted">{p.category}</span>
                     </div>
-                    <h3 className="mt-6 text-3xl font-medium tracking-tight sm:text-4xl lg:mt-10">{p.name}</h3>
-                    <p className="mt-1.5 text-sm text-muted">{p.client}</p>
-                    <p className="mt-5 font-serif text-2xl leading-snug sm:text-[28px]">{p.headline}</p>
-                    <p className="mt-4 hidden text-[15px] leading-relaxed text-muted sm:block">{p.summary}</p>
+                    <h3 className="mt-6 text-3xl font-medium tracking-tight sm:text-4xl lg:mt-10"><MaskLine>{p.name}</MaskLine></h3>
+                    <Reveal delay={0.1} y={14}><p className="mt-1.5 text-sm text-muted">{p.client}</p></Reveal>
+                    <p className="mt-5 font-serif text-2xl leading-snug sm:text-[28px]"><MaskLine delay={0.12}>{p.headline}</MaskLine></p>
+                    <Reveal delay={0.22} y={18}><p className="mt-4 hidden text-[15px] leading-relaxed text-muted sm:block">{p.summary}</p></Reveal>
                     <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
                       {p.stack.slice(0, 5).map((s) => (
                         <li key={s} className="rounded-full bg-ivory/5 px-2.5 py-1 font-mono text-[11px] text-ivory/70">{s}</li>
@@ -55,11 +74,7 @@ export function Work() {
                     </div>
                   </div>
                   <Link to={`/work/${p.slug}`} className="block">
-                    <ProjectVisual
-                      project={p}
-                      compact
-                      className="aspect-[16/11] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.015] sm:aspect-[16/10]"
-                    />
+                    <ProjectScene project={p} className="aspect-[16/11] sm:aspect-[16/10]" />
                   </Link>
                 </div>
               </article>

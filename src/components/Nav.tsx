@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { site, whatsappLink } from '../config/site'
 import { WhatsAppIcon } from './ui/icons'
+import { LiquidLayers, liquidPointer } from './ui/Liquid'
 import { scrollToId } from '../lib/scroll'
 
 const links = [
@@ -11,12 +12,14 @@ const links = [
   { id: 'services', label: 'Services' },
   { id: 'process', label: 'Process' },
   { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
   { id: 'faq', label: 'FAQ' },
 ]
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [hover, setHover] = useState<string | null>(null)
   const { pathname } = useLocation()
   const navigate = useNavigate()
 
@@ -48,10 +51,24 @@ export function Nav() {
           <span className="text-[15px] font-medium tracking-tight">{site.name}<span className="sr-only">, home</span></span>
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 md:flex" onPointerLeave={() => setHover(null)}>
           {links.map((l) => (
-            <li key={l.id}>
-              <button onClick={() => go(l.id)} className="rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:text-ivory">
+            <li key={l.id} className="relative">
+              {hover === l.id && (
+                // one soft pill that glides between links, stretching like a droplet
+                <motion.span
+                  layoutId="nav-pill"
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-coral/12 ring-1 ring-coral/25"
+                  transition={{ type: 'spring', stiffness: 380, damping: 30, mass: 0.7 }}
+                />
+              )}
+              <button
+                onClick={() => go(l.id)}
+                onPointerEnter={() => setHover(l.id)}
+                onFocus={() => setHover(l.id)}
+                className="relative rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:text-ivory focus-visible:text-ivory"
+              >
                 {l.label}
               </button>
             </li>
@@ -63,10 +80,12 @@ export function Nav() {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-wa pl-3 pr-4 text-sm font-medium text-wa-ink transition-transform active:scale-95"
+            onPointerMove={liquidPointer}
+            className="btn-liquid relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-full bg-wa pl-3 pr-4 text-sm font-medium text-wa-ink transition-transform active:scale-95"
           >
-            <WhatsAppIcon className="size-[18px]" />
-            <span className="hidden min-[380px]:inline">WhatsApp me</span>
+            <LiquidLayers />
+            <WhatsAppIcon className="relative size-[18px]" />
+            <span className="relative hidden min-[380px]:inline">WhatsApp me</span>
           </a>
           <button
             onClick={() => setOpen((o) => !o)}

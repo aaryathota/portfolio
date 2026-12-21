@@ -96,7 +96,7 @@ export function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden px-4 py-24 sm:px-8 sm:py-32">
-      <div aria-hidden="true" className="glow-drift pointer-events-none absolute left-1/2 top-0 h-[60vh] w-[90vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(255_106_61/0.22),transparent)] blur-2xl" />
+      <div aria-hidden="true" className="glow-drift pointer-events-none absolute left-1/2 top-0 h-[60vh] w-[90vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.022),transparent)] blur-2xl" />
       <div className="relative mx-auto max-w-6xl">
         <Reveal className="text-center">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-coral">Let’s build yours</p>

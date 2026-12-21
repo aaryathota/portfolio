@@ -7,7 +7,7 @@ import { JarvisPreview } from './previews/JarvisPreview'
 export function ProjectVisual({ project, compact = false, className = '' }: { project: Project; compact?: boolean; className?: string }) {
   const host = project.slug.replace(/-/g, '')
   return (
-    <div className={`relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0f0e0c] shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)] ${className}`}>
+    <div className={`relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0d0c] shadow-[0_30px_80px_-30px_rgb(2_10_6/0.85)] ${className}`}>
       <div className="flex h-8 shrink-0 items-center gap-1.5 border-b border-white/10 px-3" aria-hidden="true">
         <span className="size-2.5 rounded-full bg-white/15" />
         <span className="size-2.5 rounded-full bg-white/15" />

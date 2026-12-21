@@ -20,7 +20,7 @@ export function WhyMe() {
           className="mt-14 grid gap-px overflow-hidden rounded-[28px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3"
         >
           {reasons.map((r, i) => (
-            <motion.li key={r.title} variants={rise} className="group relative bg-ink p-7 transition-colors duration-500 hover:bg-surface sm:p-8">
+            <motion.li key={r.title} variants={rise} className="group relative bg-ink-2 p-7 transition-colors duration-500 hover:bg-surface sm:p-8">
               <span className="font-mono text-xs text-coral">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="mt-4 text-xl font-medium tracking-tight">{r.title}</h3>
               <p className="mt-2 leading-relaxed text-muted">{r.body}</p>

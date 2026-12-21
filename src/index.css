@@ -5,18 +5,26 @@
 @import "@fontsource/instrument-serif/400-italic.css";
 @import "./styles/transitions.css";
 
-/* ── Design tokens: "After Hours Studio" ─────────────────────────── */
+/* ── Design tokens: forest path ─────────────────────────────────
+   The page background is the forest photo (ForestBackdrop), never a
+   flat colour. Names kept from the first theme so every component follows:
+   ink = near-black (dark text on light fills, opaque overlays),
+   ink-2 / surface / surface-2 = smoked glass over the photo,
+   ivory = text (bone), coral = the accent (lichen). WhatsApp green stays reserved for the
+   free-mockup CTA. See DESIGN.md. */
 @theme {
-  --color-ink: #0c0b0a;
-  --color-ink-2: #121110;
-  --color-surface: #17150f;
-  --color-surface-2: #1f1c16;
-  --color-line: rgb(243 238 228 / 0.1);
-  --color-ivory: #f3eee4;
-  --color-muted: #a39c8e;
-  --color-coral: #ff6a3d;
-  --color-coral-soft: #ff8a64;
-  --color-sea: #3fb8af;
+  --color-ink: #0b0d0c;
+  --color-ink-2: rgb(9 11 10 / 0.5);
+  --color-surface: rgb(12 14 13 / 0.62);
+  --color-surface-2: rgb(22 24 23 / 0.7);
+  --color-line: rgb(240 236 226 / 0.14);
+  --color-ivory: #f1ede2;
+  --color-muted: #b9b5aa;
+  --color-coral: #cddba6;
+  --color-coral-soft: #a8b98a;
+  --color-sea: #6f8a7a;
+  --color-bloom: #e6a7a0;
+  --color-lavender: #b7a6dc;
   --color-wa: #25d366;
   --color-wa-ink: #06301a;
 
@@ -30,13 +38,14 @@
 
 /* Transitions.dev token overrides, tuned for the dark theme */
 :root {
-  --shimmer-base: #a39c8e;
-  --shimmer-highlight: #f3eee4;
-  --tilt-glare-opacity: 0.18;
+  --shimmer-base: #6f8a7a;
+  --shimmer-highlight: #ece8dc;
+  --tilt-glare-opacity: 0.5;
 }
 
 html {
-  background: var(--color-ink);
+  /* Shown only until the forest photo paints (see ForestBackdrop). */
+  background-color: #070908;
   color: var(--color-ivory);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -107,4 +116,34 @@ body { font-family: var(--font-sans); overflow-x: clip; }
 @keyframes scrollcue {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(200%); }
+}
+
+/* ── Liquid pill buttons (ui/Liquid.tsx) ─────────────────────────── */
+.btn-liquid { isolation: isolate; }
+.btn-liquid .liquid-body {
+  position: absolute; left: 50%; top: 115%; z-index: 0;
+  width: max(260%, 220px); aspect-ratio: 1; translate: -50% 0;
+  border-radius: 43%;
+  background: rgb(214 255 226 / 0.42);
+  transition: top 0.9s var(--ease-out-expo);
+  animation: liquid-spin 5s linear infinite paused;
+  pointer-events: none;
+}
+.btn-liquid:hover .liquid-body,
+.btn-liquid:focus-visible .liquid-body { top: -30%; animation-play-state: running; }
+.btn-liquid .liquid-glint {
+  position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(90px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.45), transparent 70%);
+  opacity: 0; transition: opacity 0.35s ease;
+}
+.btn-liquid:hover .liquid-glint { opacity: 1; }
+@keyframes liquid-spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .btn-liquid .liquid-body { animation: none; }
+}
+
+/* ── Smoked glass: every surface sits over the forest photo ───── */
+.bg-ink-2, .bg-surface, .bg-surface-2 {
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
 }

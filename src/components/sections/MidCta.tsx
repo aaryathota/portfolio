@@ -6,7 +6,7 @@ export function MidCta() {
   return (
     <section aria-label="Free mockup offer" className="px-4 py-20 sm:px-8 sm:py-28">
       <Reveal className="mx-auto max-w-6xl">
-        <div className="relative overflow-hidden rounded-[32px] border border-coral/25 bg-[linear-gradient(135deg,rgb(255_106_61/0.16),rgb(255_106_61/0.03)_60%)] px-6 py-12 sm:px-12 sm:py-16">
+        <div className="relative overflow-hidden rounded-[32px] border border-coral/25 bg-[linear-gradient(135deg,rgb(255_255_255/0.016),rgb(255_255_255/0.003)_60%)] px-6 py-12 sm:px-12 sm:py-16">
           <div aria-hidden="true" className="glow-drift absolute -right-24 -top-24 size-72 rounded-full bg-coral/30 blur-3xl" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1.3fr_auto]">
             <div>

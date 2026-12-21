@@ -51,9 +51,9 @@ export const projects: Project[] = [
     accent: '#8FB35A',
     cover: asset('/work/cafe-hero.webp'),
     gallery: [
-      { src: asset('/work/cafe-hero.webp'), caption: 'Hero with the signature-drink carousel' },
-      { src: asset('/work/cafe-scroll.webp'), caption: 'The scroll-driven matcha sequence' },
-      { src: asset('/work/cafe-story.webp'), caption: 'Brand story section' },
+      { src: asset('/work/cafe-hero.webp'), caption: 'Hero with the 3D signature-menu carousel' },
+      { src: asset('/work/cafe-menu.webp'), caption: 'Menu section with the community ticker' },
+      { src: asset('/work/cafe-visit.webp'), caption: 'Visit section with address and hours' },
     ],
     repo: 'https://github.com/aaryathota/Website-for-cafe-owners',
   },
