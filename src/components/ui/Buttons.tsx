@@ -19,9 +19,9 @@ export function WhatsAppButton({ label = 'Get Your Free Website Mockup', message
       href={whatsappLink(message)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group relative inline-flex items-center gap-3 overflow-hidden bg-wa font-display uppercase leading-none text-wa-ink transition-[transform,background-color,color] duration-300 ease-out hover:bg-ivory hover:text-ink active:scale-[0.97] ${pad} ${className}`}
+      className={`group relative inline-flex rounded-full items-center gap-3 overflow-hidden bg-wa font-medium leading-none text-wa-ink transition-[transform,background-color,color] duration-300 ease-out hover:bg-ivory hover:text-ink active:scale-[0.97] ${pad} ${className}`}
     >
-      <span className={`relative grid ${iconBox} place-items-center bg-wa-ink text-wa `}>
+      <span className={`relative grid ${iconBox} place-items-center rounded-full bg-wa-ink text-wa `}>
         <WhatsAppIcon className="size-[55%]" />
       </span>
       <span className="relative">{label}</span>

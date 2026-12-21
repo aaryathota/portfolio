@@ -4,7 +4,7 @@ This file documents what is actually built. The tokens live in `src/index.css` (
 
 ## Direction
 
-**Darkroom** (Hallmark theme, colourway amber), chosen 21 Dec 2026. A print room with the lights off: a warm print-black ground stepped by lightness, fibre-white ink, hairline extra-condensed capitals over Barlow, radius 0, and one amber safelight. Photographs (the portrait, the forest path) are printed black and white with CSS `grayscale` and a little extra contrast; project screenshots stay in colour because they show real work. The free-mockup WhatsApp CTA keeps its green, as the one colour that is not the theme's.
+Warm, cinematic and in full colour, after the Roughcut reference. The owner asked for colour everywhere (portrait, forest walk, backdrop), soft type instead of condensed capitals, and rounded controls. The warm dark ground and the single amber accent stay from the Darkroom pass; its black-and-white prints, condensed capitals and square corners were dropped on the owner's request (21 Dec 2026).
 
 ## Colour tokens
 
@@ -22,11 +22,9 @@ Defined in `src/index.css` (`@theme`). Token names are kept from the first theme
 
 ## Typography
 
-- **Display:** Sofia Sans Extra Condensed (`font-display`, `--font-serif` aliases it). `h1`/`h2` are capitals at 200, `h3` capitals at 400, set in `@layer base`. Buttons use it at 400.
-- **Body:** Barlow 400 (`font-sans`), 300 for leads, 500 for emphasis.
-- **Labels:** Barlow, sentence case, untracked, about 13px. No eyebrow labels above headings (the `eyebrow` text of `SectionHeading` is kept for screen readers only).
-- **Poster name:** AARYA along the bottom of the hero stays in Geist 900 (`--font-poster`), after the SYLVE reference.
-- Geist Mono remains only inside the coded interface previews.
+- **Display:** Instrument Serif (`font-display`, `--font-serif` aliases it). `h1`/`h2` are serif at 400 in sentence case; `.serif-em` sets the italic accent phrase.
+- **Body and UI:** Geist (`font-sans`); `h3` in Geist 500. The hero headline is Geist semibold with one italic serif word, as in the reference.
+- **Meta:** Geist Mono, only in the hero's skills band and note, and inside the coded interface previews.
 
 ## Layout & spacing
 

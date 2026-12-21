@@ -25,7 +25,7 @@ export function Tools() {
               <h3 className="text-[13px] text-coral">{g.label}</h3>
               <ul className="mt-4 flex flex-wrap gap-1.5">
                 {g.items.map((t) => (
-                  <li key={t} className="rounded-none border border-line px-3 py-1.5 text-sm text-ivory/85 transition-colors hover:border-ivory/30">{t}</li>
+                  <li key={t} className="rounded-full border border-line px-3 py-1.5 text-sm text-ivory/85 transition-colors hover:border-ivory/30">{t}</li>
                 ))}
               </ul>
             </motion.div>

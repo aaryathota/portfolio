@@ -41,7 +41,7 @@ export function Nav() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <nav
         aria-label="Main"
-        className={`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-none border pl-4 pr-1.5 transition duration-500 ease-[var(--ease-smooth)] ${
+        className={`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border pl-4 pr-1.5 transition duration-500 ease-[var(--ease-smooth)] ${
           scrolled || open ? 'border-line bg-ink/95' : 'border-transparent bg-transparent'
         }`}
       >
@@ -66,7 +66,7 @@ export function Nav() {
                 onClick={() => go(l.id)}
                 onPointerEnter={() => setHover(l.id)}
                 onFocus={() => setHover(l.id)}
-                className="relative rounded-none px-3.5 py-2 text-sm text-muted transition-colors hover:text-ivory focus-visible:text-ivory"
+                className="relative rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:text-ivory focus-visible:text-ivory"
               >
                 {l.label}
               </button>
@@ -79,7 +79,7 @@ export function Nav() {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative inline-flex h-11 items-center gap-2 bg-wa pl-3 pr-4 font-display text-[18px] uppercase leading-none text-wa-ink transition-[transform,background-color,color] duration-300 hover:bg-ivory hover:text-ink active:scale-[0.97]"
+            className="relative inline-flex rounded-full h-11 items-center gap-2 bg-wa pl-3 pr-4 text-sm font-medium leading-none text-wa-ink transition-[transform,background-color,color] duration-300 hover:bg-ivory hover:text-ink active:scale-[0.97]"
           >
             <WhatsAppIcon className="relative size-[18px]" />
             <span className="relative hidden min-[380px]:inline">WhatsApp me</span>

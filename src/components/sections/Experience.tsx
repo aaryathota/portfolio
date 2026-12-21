@@ -86,7 +86,7 @@ export function Experience() {
                     <p className="text-pretty leading-relaxed text-muted">{r.body}</p>
                     <ul className="mt-4 flex flex-wrap gap-1.5">
                       {r.tags.map((t) => (
-                        <li key={t} className="rounded-none border border-line px-3 py-1 text-[13px] text-ivory/70">
+                        <li key={t} className="rounded-full border border-line px-3 py-1 text-[13px] text-ivory/70">
                           {t}
                         </li>
                       ))}

@@ -41,13 +41,13 @@ export function Work() {
           {projects.map((p, i) => (
             <StackingCardItem key={p.slug} index={i} className="pb-6 sm:pb-10">
               <article
-                className="group relative overflow-hidden rounded-none border border-line bg-surface p-4 sm:p-6 lg:p-8"
+                className="group relative overflow-hidden rounded-[28px] border border-line bg-surface p-4 sm:p-6 lg:p-8"
               >
                 <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
                   <div className="flex flex-col">
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-[13px] text-muted">{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
-                      <span className="rounded-none border border-line px-3 py-1 text-xs text-muted">{p.category}</span>
+                      <span className="rounded-full border border-line px-3 py-1 text-xs text-muted">{p.category}</span>
                     </div>
                     <h3 className="mt-6 text-3xl font-medium tracking-tight sm:text-4xl lg:mt-10"><MaskLine>{p.name}</MaskLine></h3>
                     <Reveal delay={0.1} y={14}><p className="mt-1.5 text-sm text-muted">{p.client}</p></Reveal>
@@ -55,18 +55,18 @@ export function Work() {
                     <Reveal delay={0.22} y={18}><p className="mt-4 hidden text-[15px] leading-relaxed text-muted sm:block">{p.summary}</p></Reveal>
                     <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
                       {p.stack.slice(0, 5).map((s) => (
-                        <li key={s} className="rounded-none bg-ivory/5 px-2.5 py-1 text-[13px] text-ivory/70">{s}</li>
+                        <li key={s} className="rounded-full bg-ivory/5 px-2.5 py-1 text-[13px] text-ivory/70">{s}</li>
                       ))}
                     </ul>
                     <div className="mt-6 flex flex-wrap items-center gap-2 lg:mt-auto lg:pt-8">
                       <Link
                         to={`/work/${p.slug}`}
-                        className="t-learn inline-flex h-11 items-center gap-2 rounded-none bg-ivory px-5 text-sm font-medium text-ink transition-transform active:scale-95"
+                        className="t-learn inline-flex h-11 items-center gap-2 rounded-full bg-ivory px-5 text-sm font-medium text-ink transition-transform active:scale-95"
                       >
                         View case study <LearnChevron />
                       </Link>
                       {p.repo && (
-                        <a href={p.repo} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-none px-4 text-sm text-muted transition-colors hover:text-ivory">
+                        <a href={p.repo} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm text-muted transition-colors hover:text-ivory">
                           <GithubIcon className="size-4" /> Code
                         </a>
                       )}

@@ -6,7 +6,7 @@ export function MidCta() {
   return (
     <section aria-label="Free mockup offer" className="px-4 py-20 sm:px-8 sm:py-28">
       <Reveal className="mx-auto max-w-6xl">
-        <div className="relative overflow-hidden rounded-none border border-line bg-surface px-6 py-12 sm:px-12 sm:py-16">
+        <div className="relative overflow-hidden rounded-[32px] border border-line bg-surface px-6 py-12 sm:px-12 sm:py-16">
           <div className="relative grid items-center gap-8 lg:grid-cols-[1.3fr_auto]">
             <div>
               <p className="text-[13px] text-coral">Like what you see?</p>

@@ -9,7 +9,7 @@ export function About() {
     <section id="about" aria-labelledby="about-title" className="px-4 py-24 sm:px-8 sm:py-32">
       <div className="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <Reveal className="mx-auto w-full max-w-sm lg:sticky lg:top-28">
-          <TiltCard max={7} cardClassName="!rounded-none">
+          <TiltCard max={7} cardClassName="!rounded-[28px]">
             <img
               src={asset('img/aarya-about-crop.webp')}
               alt="Aarya Thota standing outdoors in Mumbai, wearing a patterned kurta"
@@ -17,7 +17,7 @@ export function About() {
               height={630}
               loading="lazy"
               decoding="async"
-              className="aspect-[4/5] w-full rounded-none object-cover"
+              className="aspect-[4/5] w-full rounded-[28px] object-cover"
             />
           </TiltCard>
           <p className="mt-4 text-center text-[13px] text-muted">{site.location}</p>

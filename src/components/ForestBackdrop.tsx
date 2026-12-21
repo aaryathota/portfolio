@@ -48,7 +48,7 @@ export function ForestBackdrop() {
         crossOrigin="anonymous"
         alt=""
         decoding="async"
-        className="absolute left-1/2 top-0 h-auto max-w-none [filter:grayscale(1)_contrast(1.05)_brightness(0.8)]"
+        className="absolute left-1/2 top-0 h-auto max-w-none"
         style={{ width: `max(100vw, calc(100lvh * ${RATIO} * ${MIN_TALL}))`, x: '-50%', y: reduce ? raw : smooth, willChange: 'transform' }}
       />
       {/* smoked scrim: darker at the edges, lighter through the middle of the trail */}

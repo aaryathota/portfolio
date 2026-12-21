@@ -17,7 +17,7 @@ export function WhyMe() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-          className="mt-14 grid gap-px overflow-hidden rounded-none border border-line bg-line sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-14 grid gap-px overflow-hidden rounded-[28px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3"
         >
           {reasons.map((r, i) => (
             <motion.li key={r.title} variants={rise} className="group relative bg-ink-2 p-7 transition-colors duration-500 hover:bg-surface sm:p-8">

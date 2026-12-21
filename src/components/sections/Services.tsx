@@ -48,7 +48,7 @@ export function Services() {
             ))}
           </ul>
 
-          <div id="svc-panel" role="tabpanel" aria-labelledby={`svc-tab-${active}`} className="relative min-h-[30rem] overflow-hidden rounded-none border border-line bg-surface p-10">
+          <div id="svc-panel" role="tabpanel" aria-labelledby={`svc-tab-${active}`} className="relative min-h-[30rem] overflow-hidden rounded-[28px] border border-line bg-surface p-10">
             <AnimatePresence mode="wait">
               <motion.div
                 key={s.title}

@@ -72,10 +72,10 @@ export default function CaseStudy() {
             <p className="mt-4 text-lg leading-relaxed text-ivory/85">{p.problem}</p>
             <h2 className="mt-10 text-[13px] text-coral">Built with</h2>
             <ul className="mt-4 flex flex-wrap gap-1.5">
-              {p.stack.map((s) => <li key={s} className="rounded-none border border-line px-3 py-1.5 text-sm text-ivory/80">{s}</li>)}
+              {p.stack.map((s) => <li key={s} className="rounded-full border border-line px-3 py-1.5 text-sm text-ivory/80">{s}</li>)}
             </ul>
             {p.repo && (
-              <a href={p.repo} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-11 items-center gap-2 rounded-none border border-line px-5 text-sm transition-colors hover:border-ivory/30">
+              <a href={p.repo} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-11 items-center gap-2 rounded-full border border-line px-5 text-sm transition-colors hover:border-ivory/30">
                 <GithubIcon className="size-4" /> View the code on GitHub
               </a>
             )}
@@ -123,7 +123,7 @@ export default function CaseStudy() {
         )}
 
         <Reveal className="mt-24">
-          <div className="rounded-none border border-line bg-surface p-8 text-center sm:p-14">
+          <div className="rounded-[32px] border border-line bg-surface p-8 text-center sm:p-14">
             <h2 className="mx-auto max-w-2xl text-balance text-[clamp(2rem,4.6vw,3.4rem)] leading-[0.95]">
               Want something like this <span className="serif-em">for your business?</span>
             </h2>
@@ -131,7 +131,7 @@ export default function CaseStudy() {
           </div>
         </Reveal>
 
-        <Link to={`/work/${next.slug}`} className="group mt-10 flex items-center justify-between gap-6 rounded-none border border-line p-6 transition-colors hover:bg-surface sm:p-8">
+        <Link to={`/work/${next.slug}`} className="group mt-10 flex items-center justify-between gap-6 rounded-[28px] border border-line p-6 transition-colors hover:bg-surface sm:p-8">
           <div>
             <p className="text-[13px] text-muted">Next project</p>
             <p className="mt-2 text-3xl font-medium tracking-tight sm:text-5xl">{next.name}</p>
