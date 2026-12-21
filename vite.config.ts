@@ -5,11 +5,12 @@ import tailwindcss from '@tailwindcss/vite'
 
 /**
  * The public URL of the site, used for canonical, Open Graph and the sitemap.
- * Set SITE_URL once a domain exists; on Vercel it falls back to the production URL
+ * Set SITE_URL once a domain exists; on Render it falls back to RENDER_EXTERNAL_URL and on Vercel to the production URL
  * Vercel exposes at build time. With neither, absolute-URL tags are left out.
  */
 const siteUrl = (
   process.env.SITE_URL ||
+  process.env.RENDER_EXTERNAL_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')
 ).replace(/\/$/, '')
 
