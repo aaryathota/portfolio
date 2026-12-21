@@ -1,4 +1,4 @@
-// React wrapper for the transitions.dev "Card hover tilt" recipe (src/transitions/card-tilt.md).
+// React wrapper for the transitions.dev "Card hover tilt" recipe (transitions.dev).
 // The outer .t-tilt never transforms (stable hit area); the inner .t-tilt-card rotates.
 import { useRef, type ReactNode, type PointerEvent } from 'react'
 

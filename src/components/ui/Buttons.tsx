@@ -1,4 +1,3 @@
-import { Magnetic } from './Magnetic'
 import { WhatsAppIcon } from './icons'
 import { whatsappLink } from '../../config/site'
 
@@ -7,11 +6,10 @@ interface WaProps {
   message?: string
   size?: 'md' | 'lg'
   className?: string
-  magnetic?: boolean
 }
 
 /** Primary conversion button. Always opens WhatsApp with the pre-filled mockup message. */
-export function WhatsAppButton({ label = 'Get Your Free Website Mockup', message, size = 'lg', className = '', magnetic = false }: WaProps) {
+export function WhatsAppButton({ label = 'Get Your Free Website Mockup', message, size = 'lg', className = '' }: WaProps) {
   const pad = size === 'lg' ? 'h-14 pl-2 pr-6 text-[20px]' : 'h-12 pl-1.5 pr-4 text-[18px]'
   const iconBox = size === 'lg' ? 'size-10' : 'size-8'
   const btn = (
@@ -27,5 +25,5 @@ export function WhatsAppButton({ label = 'Get Your Free Website Mockup', message
       <span className="relative">{label}</span>
     </a>
   )
-  return magnetic ? <Magnetic intensity={0.25}>{btn}</Magnetic> : btn
+  return btn
 }

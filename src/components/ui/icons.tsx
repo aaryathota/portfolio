@@ -9,7 +9,7 @@ export function WhatsAppIcon(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** transitions.dev "Learn more hover" chevron (src/transitions/learn-more-hover.md). */
+/** transitions.dev "Learn more hover" chevron (transitions.dev). */
 export function LearnChevron({ className = '' }: { className?: string }) {
   return (
     <span className={`t-learn-chevron ${className}`} aria-hidden="true">

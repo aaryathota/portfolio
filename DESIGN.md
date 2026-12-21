@@ -37,7 +37,7 @@ Defined in `src/index.css` (`@theme`). Token names are kept from the first theme
 
 ## Components
 
-- **Buttons:** `WhatsAppButton` is a green pill with a magnetic hover. It appears in the hero, the mid-page CTA, the contact section and the floating FAB, which shows after 0.7 viewport heights. Secondary links are mono uppercase with a hairline underline.
+- **Buttons:** `WhatsAppButton` is a green pill; hover turns it off-white. It appears in the hero, the mid-page CTA, the contact section and the floating FAB, which shows after 0.7 viewport heights. Secondary links are mono uppercase with a hairline underline.
 - **Cards:**
   - `rounded-3xl`, `border-line`, `bg-ink-2`.
   - Hover moves to `surface-2`.
@@ -56,7 +56,6 @@ Defined in `src/index.css` (`@theme`). Token names are kept from the first theme
 | Liquid portrait | Opening screen (`LiquidPortraitHero`, WebGL) | Poster layout after the SYLVE reference, in full colour. Aarya's portrait fills the screen, uncovered from below, and the pointer ripples it. Top-left: "Built to bring you customers." in Instrument Serif, rising line by line. Top-right: what he does, a green WhatsApp pill and a "See the work" link. Along the bottom: AARYA in Rubik Black (rounded heavy, `--font-poster`), fitted edge to edge with SVG text. Thin contour lines (after landonorris.com) draw in once over the photo. Nothing is centred. Reduced motion: still photo, no reveals. |
 | Journey hero | Below the portrait (`JourneyHero`, WebGL) | Adapted from Forest Passage Hero. Scroll drives a camera up one 2160×3840 aerial photo; a depth map lets the crowns slide against the forest floor, with mist on three depths and a landing tilt at the cabins. Eight stops, each with role, headline, a short factual paragraph and tags, roll through line masks; the trail line fills and lights a dot per stop. Starts after the preloader. Falls back to a panning image without WebGL. Reduced motion shows the still photo with every stop listed. |
 | Project scenes | Work cards (`ProjectScene`) | Each frame opens out of an inset mask with a 1.12→1 image settle. Real screenshots behind it take a per-project shape: a fan (Ember), layered pages (PS-HOV), floating panels with parallax (Placement Portal). Coded previews lean back from 14°. Pointer tilt ±5–7°, hover spreads the layers. The name and headline rise out of line masks. |
-| Liquid buttons | WhatsApp CTAs, nav CTA (`Liquid.tsx`, `.btn-liquid`) | A wobbling lighter liquid rises from below on hover or focus (0.9 s), with a cursor-following glint. Combined with `Magnetic`. |
 | Nav pill | Desktop nav | One shared `layoutId` pill glides between links on a spring. |
 | Forest backdrop | Every page (`ForestBackdrop`) | Fixed photo under all content. After the hero walk ends at the cabins, the photo drifts slowly back down the trail over the rest of the page (spring-smoothed). Reduced motion: a still frame. |
 | Work ring | Before Work (`WorkRing`) | Sticky 420vh stage. 18 tiles (real screenshots and real workplaces) gather from a fixed scatter into a ring, turn 200°, then flatten into a wide arc; the centre headline changes four times. Screenshot tiles link to their case study. Reduced motion shows the ring still. |
@@ -76,5 +75,4 @@ Defined in `src/index.css` (`@theme`). Token names are kept from the first theme
 
 - `public/work/*.webp`: real 1600×1000 screenshots. The Ember Coffee House set (`cafe-hero`, `cafe-menu`, `cafe-visit`) was recaptured from the GitHub repo running locally.
 - The hero scene has no image assets. It is drawn procedurally from a fixed seed, so it is identical on every visit.
-- `public/img/aarya-face.webp`: a 480×600 colour face crop for the headline pill.
 - `public/img/aarya-about-crop.webp`: the About photo, in colour, cropped above the sunglasses.

@@ -21,7 +21,6 @@ Other commands:
 | `npm run preview` | Serves the production build locally                 |
 | `npm run lint`    | Lints the code with oxlint                          |
 
-`preview.html` is a single-file copy of the site you can open by double-clicking (no install needed).
 
 ## Where to change things
 
@@ -62,4 +61,4 @@ At build time `vite.config.ts` adds Open Graph and Twitter share tags, JSON-LD s
 - Project scenes (`src/components/ProjectScene.tsx`) and liquid buttons (`src/components/ui/Liquid.tsx`) are original to this project; liquid-fill and scroll-reveal patterns on 21st.dev were used as references.
 - Design tokens, type, motion and layout rules: see [DESIGN.md](DESIGN.md).
 - Stacking cards adapted from Khoa Phan's component on [21st.dev](https://21st.dev); magnetic buttons adapted from Motion Primitives on 21st.dev.
-- Card tilt, text reveal, accordion, success check, error shake, shimmer and link-hover recipes from [Transitions.dev](https://transitions.dev) (`src/transitions/`).
+- Card tilt, text reveal, accordion, success check, error shake, shimmer and link-hover recipes from [Transitions.dev](https://transitions.dev) (`src/styles/transitions.css`).
