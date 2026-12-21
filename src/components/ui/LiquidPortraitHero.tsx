@@ -468,11 +468,9 @@ function LiquidStage({ source, alt, reduced }: { source: PortraitSource; alt: st
   )
 }
 
-/* Same build as the reference: the photo is the whole background, one soft
-   gradient carries the top and bottom edges, and the statement sits centred in
-   front of it. Nothing is layered over the words. */
-export type HeroLine = ReactNode
-
+/* Poster layout: the photo is the whole background, a short statement sits
+   top-left, what I do and two links sit top-right, and the name runs across
+   the bottom edge in one heavy word. Nothing overlaps the photo but type. */
 interface LiquidPortraitHeroProps {
   photo: PortraitSource
   ground: string
@@ -480,30 +478,38 @@ interface LiquidPortraitHeroProps {
   start: boolean
   reduced: boolean
   titleId: string
-  lines: HeroLine[]
-  badge: ReactNode
-  cta: ReactNode
-  note?: ReactNode
-  crafts: string[]
-  monogram: string
-  corner: string
+  name: string
+  lines: ReactNode[]
+  srTitle: string
+  intro: ReactNode
+  links: ReactNode
 }
+
+const CONTOURS = [
+  'M-40 210 C 180 120, 330 300, 520 220 S 860 60, 1060 170 S 1380 330, 1500 240',
+  'M-40 300 C 200 210, 360 400, 560 320 S 900 150, 1100 260 S 1390 420, 1500 330',
+  'M-40 690 C 160 600, 340 760, 540 700 S 880 560, 1080 650 S 1360 800, 1500 720',
+  'M-40 780 C 190 700, 380 850, 580 790 S 920 650, 1120 740 S 1380 880, 1500 810',
+  'M1180 -40 C 1100 120, 1290 260, 1210 420 S 1080 640, 1250 940',
+  'M180 -40 C 260 140, 90 280, 170 450 S 330 700, 150 940',
+]
 
 export function LiquidPortraitHero(p: LiquidPortraitHeroProps) {
   const { reduced } = p
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   // Only an offset, never a scale: the WebGL surface is a finished raster.
-  const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '5%'])
+  const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '6%'])
+  const nameY = useTransform(scrollYProgress, [0, 1], ['0%', '-22%'])
   const go = p.start || reduced
   const show = (delay: number, y = 12) =>
     reduced
       ? { initial: false as const }
-      : { initial: { opacity: 0, y }, animate: go ? { opacity: 1, y: 0 } : { opacity: 0, y }, transition: { duration: 0.75, delay, ease } }
+      : { initial: { opacity: 0, y }, animate: go ? { opacity: 1, y: 0 } : { opacity: 0, y }, transition: { duration: 0.8, delay, ease } }
 
   return (
-    <section ref={ref} aria-labelledby={p.titleId} className="relative w-full min-w-0 overflow-hidden" style={{ background: p.ground }}>
-      {/* the subject as a full-bleed background, uncovered from below */}
+    <section ref={ref} aria-labelledby={p.titleId} className="relative min-h-[max(600px,100svh)] w-full min-w-0 overflow-hidden" style={{ background: p.ground }}>
+      {/* the photo as a full-bleed background, uncovered from below */}
       <motion.div
         className="absolute inset-0 overflow-hidden"
         initial={reduced ? false : { clipPath: 'inset(100% 0% 0% 0%)' }}
@@ -515,83 +521,81 @@ export function LiquidPortraitHero(p: LiquidPortraitHeroProps) {
         </motion.div>
       </motion.div>
 
-      {/* one soft gradient: dark at the two edges, the middle almost free */}
+      {/* dark at the top for the text, a little at the foot under the name */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(8,9,5,0.62) 0%, rgba(8,9,5,0.2) 24%, rgba(8,9,5,0.24) 60%, rgba(8,9,5,0.72) 100%)',
-        }}
+        style={{ background: 'linear-gradient(180deg, rgba(8,9,5,0.7) 0%, rgba(8,9,5,0.28) 30%, rgba(8,9,5,0.08) 55%, rgba(8,9,5,0.35) 100%)' }}
       />
 
-      <div className="relative mx-auto flex min-h-[max(600px,100svh)] w-full max-w-6xl flex-col px-5 pb-6 pt-24 md:px-10 md:pb-8 md:pt-28">
-        <div className="flex flex-1 flex-col items-center justify-center">
-          <motion.div className="relative z-20" {...show(0.1)}>
-            {p.badge}
-          </motion.div>
+      {/* thin contour lines over the photo, after the Lando Norris site: drawn in once, then still */}
+      <svg aria-hidden viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full">
+        <g fill="none" stroke="rgb(241 237 226 / 0.16)" strokeWidth="1.1" vectorEffect="non-scaling-stroke">
+          {CONTOURS.map((d, i) => (
+            <motion.path
+              key={i}
+              d={d}
+              initial={reduced ? false : { pathLength: 0, opacity: 0 }}
+              animate={go ? { pathLength: 1, opacity: 1 } : undefined}
+              transition={{ duration: 2.4, delay: 0.6 + i * 0.12, ease }}
+            />
+          ))}
+        </g>
+      </svg>
 
-          <h1
-            id={p.titleId}
-            className="relative z-20 mt-8 max-w-4xl text-center font-sans text-[clamp(28px,7.6vw,34px)] font-semibold leading-[1.1] tracking-[-0.03em] text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.25)] md:mt-10 md:text-[clamp(40px,3.4vw,52px)]"
-          >
-            {p.lines.map((line, i) => (
-              <span key={i} className="block overflow-hidden pb-[0.08em]">
-                <motion.span
-                  className="block text-balance"
-                  initial={reduced ? false : { y: '110%' }}
-                  animate={go ? { y: '0%' } : undefined}
-                  transition={{ duration: 0.95, delay: 0.55 + i * 0.12, ease }}
-                >
-                  {line}
-                  {i < p.lines.length - 1 && ' '}
-                </motion.span>
-              </span>
-            ))}
-          </h1>
+      {/* phones: the text runs over the face, so the top half gets more shade */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-[58%] md:hidden"
+        style={{ background: 'linear-gradient(180deg, rgba(8,9,5,0.55) 0%, rgba(8,9,5,0.5) 55%, rgba(8,9,5,0) 100%)' }}
+      />
 
-          <motion.div className="relative z-20 mt-7 flex flex-col items-center gap-3" {...show(0.85, 16)}>
-            {p.cta}
-            {p.note}
-          </motion.div>
-        </div>
-
-        {/* running band: two identical halves, so the run never breaks */}
-        <motion.div
-          className="relative z-20 mt-8 flex items-center gap-6 overflow-hidden"
-          initial={reduced ? false : { opacity: 0 }}
-          animate={go ? { opacity: 1 } : undefined}
-          transition={{ duration: 0.8, delay: 1, ease }}
-        >
-          <motion.span
-            aria-hidden
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full font-mono text-[9px] uppercase tracking-[0.1em] text-white/60 ring-1 ring-white/25"
-            animate={reduced ? undefined : { rotate: 360 }}
-            transition={{ duration: 26, repeat: Infinity, ease: 'linear' }}
-          >
-            {p.monogram}
-          </motion.span>
-          <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent_0%,#000_7%,#000_93%,transparent_100%)]">
-            <motion.ul
-              aria-label="What I do"
-              className="flex w-max gap-12"
-              animate={reduced ? undefined : { x: ['0%', '-50%'] }}
-              transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-            >
-              {[0, 1].map((half) =>
-                p.crafts.map((c) => (
-                  <li key={`${half}-${c}`} aria-hidden={half === 1 || undefined} className="whitespace-nowrap text-[12px] font-medium uppercase tracking-[0.2em] text-white/65">
-                    {c}
-                  </li>
-                )),
-              )}
-            </motion.ul>
-          </div>
-          <span className="hidden shrink-0 font-mono text-[11.5px] uppercase tracking-[0.18em] text-white/55 sm:block">{p.corner}</span>
+      <div className="relative mx-auto grid w-full max-w-[100rem] gap-6 px-5 pt-[6.5rem] md:grid-cols-[1fr_minmax(0,30rem)] md:gap-10 md:px-10 md:pt-28">
+        <h1 id={p.titleId} className="font-serif text-[clamp(38px,10vw,46px)] font-normal leading-[0.98] tracking-[-0.015em] text-ivory md:text-[clamp(40px,3.6vw,60px)]">
+          <span className="sr-only">{p.srTitle}</span>
+          {p.lines.map((line, i) => (
+            <span key={i} aria-hidden className="block overflow-hidden pb-[0.06em]">
+              <motion.span
+                className="block"
+                initial={reduced ? false : { y: '110%' }}
+                animate={go ? { y: '0%' } : undefined}
+                transition={{ duration: 0.95, delay: 0.55 + i * 0.12, ease }}
+              >
+                {line}
+              </motion.span>
+            </span>
+          ))}
+        </h1>
+        <motion.div className="flex flex-col gap-5 md:pt-2" {...show(0.85)}>
+          {p.intro}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">{p.links}</div>
         </motion.div>
       </div>
 
-      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.1] mix-blend-overlay" style={{ backgroundImage: GRAIN, backgroundSize: '140px 140px' }} />
+      {/* the name, set edge to edge along the bottom */}
+      <motion.div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 px-3 pb-3 md:px-6 md:pb-5" style={reduced ? undefined : { y: nameY }}>
+        <div className="overflow-hidden">
+          <motion.svg
+            viewBox="0 0 1000 232"
+            className="block h-auto w-full fill-ivory"
+            initial={reduced ? false : { y: '105%' }}
+            animate={go ? { y: '0%' } : undefined}
+            transition={{ duration: 1.2, delay: 0.35, ease }}
+          >
+            <text
+              x="0"
+              y="229"
+              textLength="1000"
+              lengthAdjust="spacingAndGlyphs"
+              style={{ font: '900 316px var(--font-sans)', letterSpacing: '-0.02em' }}
+            >
+              {p.name}
+            </text>
+          </motion.svg>
+        </div>
+      </motion.div>
+
+      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay" style={{ backgroundImage: GRAIN, backgroundSize: '140px 140px' }} />
     </section>
   )
 }

@@ -1,7 +1,6 @@
 import { site, whatsappLink } from '../../config/site'
 import { WhatsAppButton } from '../ui/Buttons'
 import { WhatsAppIcon } from '../ui/icons'
-import { ArrowUpRight } from 'lucide-react'
 import { useReducedMotion } from 'framer-motion'
 import { asset } from '../../lib/asset'
 import { GooButton, JourneyHero, type JourneyStop } from '../ui/JourneyHero'
@@ -87,7 +86,8 @@ const stops: JourneyStop[] = [
 const photo: PortraitSource = { src: asset('/img/aarya-hero-wide.webp'), focus: [0.5, 0.42] }
 const GROUND = '#0b0d07' // sampled from the photo's edges
 
-const crafts = ['Websites', 'Web apps', 'AI tools', 'UI/UX design', 'Full stack', 'React', 'Supabase', 'AWS']
+const linkCls =
+  'inline-flex min-h-11 items-center gap-2 border-b border-current pb-0.5 font-mono text-[11.5px] uppercase tracking-[0.16em] transition-colors duration-300'
 
 export function Hero({ ready }: { ready: boolean }) {
   const reduced = !!useReducedMotion()
@@ -100,38 +100,27 @@ export function Hero({ ready }: { ready: boolean }) {
         start={ready}
         reduced={reduced}
         titleId="hero-title"
-        lines={[
-          <>Websites, web apps and AI tools,</>,
+        name={site.name.split(' ')[0].toUpperCase()}
+        srTitle={`${site.name}, web developer in Mumbai: websites, web apps and AI tools that bring your business customers.`}
+        lines={[<>Built to bring</>, <>you customers.</>]}
+        intro={
+          <p className="max-w-[30rem] text-[15.5px] leading-relaxed text-ivory/85 md:text-[16.5px]">
+            I’m {site.name.split(' ')[0]}, a web developer in Mumbai. I design and build websites, web apps and AI tools for businesses,
+            end to end. Your first homepage mockup is free, in {site.mockupTurnaround}.
+          </p>
+        }
+        links={
           <>
-            built to bring your business <span className="font-serif font-normal italic">customers</span>.
-          </>,
-        ]}
-        badge={
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1.5 pl-1.5 pr-4 backdrop-blur-md">
-            <span className="grid h-6 place-items-center rounded-full bg-coral px-2 font-mono text-[10px] font-bold text-ink">Free</span>
-            <span className="text-[12.5px] text-white/85">Homepage mockup in {site.mockupTurnaround}</span>
-          </span>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-wa px-5 py-2.5 font-mono text-[11.5px] font-semibold uppercase tracking-[0.14em] text-wa-ink shadow-[0_8px_30px_-8px_rgba(37,211,102,0.6)] transition-colors duration-300 hover:bg-ivory hover:text-ink">
+              <WhatsAppIcon className="size-4" aria-hidden />
+              Get your free mockup
+              <span className="sr-only">(opens WhatsApp)</span>
+            </a>
+            <a href="#work" className={`${linkCls} text-ivory/85 hover:text-coral`}>
+              See the work
+            </a>
+          </>
         }
-        cta={
-          <a
-            href={whatsappLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex min-h-12 items-center gap-2.5 rounded-[10px] bg-white px-6 py-3 text-[14px] font-medium text-neutral-950 transition-colors duration-300 hover:bg-wa focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >
-            <WhatsAppIcon className="size-[18px] text-[#128c4b] transition-colors duration-300 group-hover:text-neutral-950" aria-hidden />
-            Get Your Free Website Mockup
-            <ArrowUpRight
-              className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
-              aria-hidden
-            />
-            <span className="sr-only">(opens WhatsApp)</span>
-          </a>
-        }
-        note={<p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-white/65">No obligation · Scroll to walk my path</p>}
-        crafts={crafts}
-        monogram="AT"
-        corner={site.location.split(',').pop()?.trim() ?? ''}
       />
       <JourneyHero
       stops={stops}
