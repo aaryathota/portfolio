@@ -587,7 +587,7 @@ export function LiquidPortraitHero(p: LiquidPortraitHeroProps) {
               y="229"
               textLength="1000"
               lengthAdjust="spacingAndGlyphs"
-              style={{ font: '900 316px var(--font-sans)', letterSpacing: '-0.02em' }}
+              style={{ font: '900 316px var(--font-poster)', letterSpacing: '-0.01em' }}
             >
               {p.name}
             </text>
