@@ -3,14 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0c1813" />
+    <meta name="theme-color" content="#f7f6fb" />
     <title>Aarya Thota — Websites that turn visitors into customers</title>
     <meta name="description" content="Freelance web developer in Breach Candy, Mumbai. Custom websites, web apps and AI tools for businesses. Get a free website mockup on WhatsApp in 24–48 hours." />
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="image" href="%BASE_URL%img/aarya-hero-wide.webp" type="image/webp" />
+    <link rel="preload" as="image" href="%BASE_URL%img/sky.webp" type="image/webp" />
+    <link rel="preload" as="image" href="%BASE_URL%img/clouds.webp" type="image/webp" />
+    <style>
+      /* Shown only if the app never starts (no JavaScript, or it failed to load). */
+      body { margin: 0; background: #f7f6fb; }
+      .fallback { min-height: 100vh; box-sizing: border-box; padding: 12vh 6vw; background: linear-gradient(#a9b0f7, #ffd9c2 55%, #f7f6fb); color: #1c1738; font: 18px/1.5 system-ui, sans-serif; }
+      .fallback > * { opacity: 0; animation: fallback 0s 5s forwards; }
+      .fallback h1 { margin: 0; font-size: 2.5rem; font-weight: 500; line-height: 1.15; }
+      .fallback a { color: inherit; margin-right: 1.5em; }
+      @keyframes fallback { to { opacity: 1; } }
+    </style>
+    <noscript><style>.fallback > * { opacity: 1; animation: none; }</style></noscript>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="fallback">
+        <h1>Aarya Thota</h1>
+        <p><strong>I build AI products and websites for businesses.</strong><br />TY BTech IT, KJ Somaiya. Mumbai freelance web developer.</p>
+        <p><a href="https://github.com/aaryathota">My work on GitHub</a> <a href="https://wa.me/919820587087">WhatsApp me</a></p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

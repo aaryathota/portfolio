@@ -5,7 +5,7 @@ import { WhatsAppIcon } from './ui/icons'
 
 /**
  * Persistent WhatsApp button. Appears once the hero CTA has scrolled away so it never
- * duplicates the hero button. On phones it's a wide thumb-reach pill; on desktop a round button.
+ * duplicates the hero button. Phones only: on wider screens the nav keeps its own WhatsApp button in view.
  */
 export function WhatsAppFab() {
   const [show, setShow] = useState(false)
@@ -30,13 +30,13 @@ export function WhatsAppFab() {
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           whileTap={{ scale: 0.97 }}
-          className="group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 flex h-14 items-center gap-3 rounded-full bg-wa pl-2 pr-5 font-medium leading-none text-wa-ink shadow-[0_12px_32px_-12px_rgb(0_0_0/0.6)] transition-colors duration-300 hover:bg-ivory hover:text-ink sm:right-6 sm:bottom-6"
+          className="group md:hidden fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 flex h-14 items-center gap-3 rounded-full bg-wa pl-2 pr-5 font-medium leading-none text-wa-ink shadow-[0_12px_32px_-12px_rgb(0_0_0/0.6)] transition-colors duration-300 hover:bg-ivory hover:text-ink sm:right-6 sm:bottom-6"
         >
           <span className="relative grid size-10 place-items-center rounded-full bg-wa-ink text-wa">
             <WhatsAppIcon className="size-5" />
           </span>
           <span className="whitespace-nowrap text-[19px] max-sm:text-[17px]">
-            <span className="sm:hidden">Free mockup</span><span className="max-sm:hidden">Free mockup on WhatsApp</span>
+            Free mockup
           </span>
         </motion.a>
       )}

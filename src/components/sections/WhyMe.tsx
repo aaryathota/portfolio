@@ -1,33 +1,44 @@
-import { motion } from 'framer-motion'
+import type { CSSProperties } from 'react'
 import { reasons } from '../../data/content'
 import { SectionHeading } from '../ui/SectionHeading'
-import { rise, stagger } from '../../lib/motion'
+import { Reveal } from '../ui/Reveal'
+
+const approach = [
+  { title: 'Goal before pixels', body: 'Who is this for, and what should they do next? Every layout decision answers to that.' },
+  { title: 'Design, then code', body: 'I design the key screens first, so we agree on the experience before anything is built.' },
+  { title: 'Own the whole stack', body: 'Front end, back end, database and deployment in one pair of hands: fewer hand-offs, fewer surprises.' },
+  { title: 'Motion with a reason', body: 'Animation should explain, guide or delight. It never blocks the content, and it respects reduced-motion settings.' },
+  { title: 'Fast on a real phone', body: 'Optimised images, lean bundles and Lighthouse checks on mobile, not just on a fast laptop.' },
+  { title: 'Always building', body: 'AI agents, a voice assistant and fraud detection began as my own experiments. Side projects are how I stay sharp.' },
+]
+
+const sides = [
+  { tab: 'What you get', items: reasons, g: '#ff8a68', i: '#1c1738' },
+  { tab: 'How I work', items: approach, g: '#322a63', i: '#fff6e4' },
+]
 
 export function WhyMe() {
   return (
-    <section aria-labelledby="why-title" className="px-4 py-24 sm:px-8 sm:py-32">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          id="why-title"
-          eyebrow="Why work with me"
-          title={<>One person who understands <span className="serif-em">both the code and the business.</span></>}
-        />
-        <motion.ul
-          variants={stagger}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-          className="mt-14 grid gap-px overflow-hidden rounded-[28px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {reasons.map((r, i) => (
-            <motion.li key={r.title} variants={rise} className="group relative bg-ink-2 p-7 transition-colors duration-500 hover:bg-surface sm:p-8">
-              <span className="text-[13px] text-coral">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="mt-4 text-xl font-medium tracking-tight">{r.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted">{r.body}</p>
-              <span aria-hidden="true" className="absolute inset-x-8 bottom-0 h-px origin-left scale-x-0 bg-coral transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-x-100" />
-            </motion.li>
+    <section aria-labelledby="why-title" className="contours on-night sect rounded-[clamp(28px,4vw,56px)] [--lines-o:0.16] [--lines:#a99fe0]">
+      <div className="wrap">
+        <SectionHeading id="why-title" title={<>One person who gets <span className="tint">the code and the business.</span></>} />
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          {sides.map((s, k) => (
+            <Reveal key={s.tab} delay={k * 0.08} className={k ? 'lg:mt-20' : ''}>
+              <div className="folder p-6 sm:p-10" style={{ '--g': s.g, '--i': s.i } as CSSProperties}>
+                <h3 className="folder-tab">{s.tab}</h3>
+                <ul className="grid gap-7">
+                  {s.items.map((r) => (
+                    <li key={r.title}>
+                      <h4 className="font-display text-[1.5rem] leading-tight">{r.title}</h4>
+                      <p className="mt-1 max-w-md leading-relaxed">{r.body}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           ))}
-        </motion.ul>
+        </div>
       </div>
     </section>
   )

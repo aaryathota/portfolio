@@ -37,21 +37,21 @@ export default function CaseStudy() {
         </Link>
 
         <header className="mt-8">
-          <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }} className="text-[13px] text-coral">
+          <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }} className="text-[15px] font-medium font-sans tracking-normal text-coral">
             {p.category}
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-            className="mt-4 text-[clamp(2.8rem,9vw,7rem)] font-medium leading-[0.95] tracking-[-0.045em]"
+            className="mt-4 text-[clamp(2.5rem,7.6vw,6.2rem)] leading-[0.98]"
           >
             {p.name}
           </motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35, duration: 0.8 }} className="mt-3 text-muted">
             {p.client}
           </motion.p>
-          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.9 }} className="mt-8 max-w-3xl font-display text-3xl leading-snug sm:text-4xl">
+          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.9 }} className="mt-8 max-w-3xl font-display text-2xl leading-snug sm:text-4xl">
             {p.headline}
           </motion.p>
         </header>
@@ -68,9 +68,9 @@ export default function CaseStudy() {
 
         <div className="mt-20 grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
-            <h2 className="text-[13px] text-coral">The problem</h2>
+            <h2 className="text-[15px] font-medium font-sans tracking-normal text-coral">The problem</h2>
             <p className="mt-4 text-lg leading-relaxed text-ivory/85">{p.problem}</p>
-            <h2 className="mt-10 text-[13px] text-coral">Built with</h2>
+            <h2 className="mt-10 text-[15px] font-medium font-sans tracking-normal text-coral">Built with</h2>
             <ul className="mt-4 flex flex-wrap gap-1.5">
               {p.stack.map((s) => <li key={s} className="rounded-full border border-line px-3 py-1.5 text-sm text-ivory/80">{s}</li>)}
             </ul>
@@ -81,7 +81,7 @@ export default function CaseStudy() {
             )}
           </Reveal>
           <Reveal delay={0.08}>
-            <h2 className="text-[13px] text-coral">What I built</h2>
+            <h2 className="text-[15px] font-medium font-sans tracking-normal text-coral">What I built</h2>
             <ul className="mt-4 space-y-4">
               {p.built.map((b) => (
                 <li key={b} className="flex gap-4 text-lg leading-relaxed text-ivory/85">
@@ -93,7 +93,7 @@ export default function CaseStudy() {
         </div>
 
         <section aria-labelledby="features" className="mt-20">
-          <Reveal><h2 id="features" className="text-[13px] text-coral">Key features</h2></Reveal>
+          <Reveal><h2 id="features" className="text-[15px] font-medium font-sans tracking-normal text-coral">Key features</h2></Reveal>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {p.features.map((f, i) => (
               <Reveal as="li" key={f.title} delay={(i % 2) * 0.06}>
@@ -108,7 +108,7 @@ export default function CaseStudy() {
 
         {p.gallery.length > 0 && (
           <section aria-labelledby="screens" className="mt-20">
-            <Reveal><h2 id="screens" className="text-[13px] text-coral">Screens</h2></Reveal>
+            <Reveal><h2 id="screens" className="text-[15px] font-medium font-sans tracking-normal text-coral">Screens</h2></Reveal>
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               {p.gallery.map((g, i) => (
                 <Reveal key={g.src} delay={(i % 2) * 0.06} className={i === 0 && p.gallery.length % 2 === 1 ? 'md:col-span-2' : ''}>
@@ -123,18 +123,18 @@ export default function CaseStudy() {
         )}
 
         <Reveal className="mt-24">
-          <div className="rounded-[32px] border border-line bg-surface p-8 text-center sm:p-14">
-            <h2 className="mx-auto max-w-2xl text-balance text-[clamp(2rem,4.6vw,3.4rem)] leading-[0.95]">
-              Want something like this <span className="serif-em">for your business?</span>
+          <div className="rounded-[32px] border border-line bg-surface p-8 sm:p-14">
+            <h2 className="max-w-2xl text-balance text-[clamp(2rem,4.6vw,3.4rem)] leading-[0.95]">
+              Want something like this <span className="tint">for your business?</span>
             </h2>
-            <div className="mt-8 flex justify-center"><WhatsAppButton /></div>
+            <div className="mt-8 flex"><WhatsAppButton /></div>
           </div>
         </Reveal>
 
         <Link to={`/work/${next.slug}`} className="group mt-10 flex items-center justify-between gap-6 rounded-[28px] border border-line p-6 transition-colors hover:bg-surface sm:p-8">
           <div>
             <p className="text-[13px] text-muted">Next project</p>
-            <p className="mt-2 text-3xl font-medium tracking-tight sm:text-5xl">{next.name}</p>
+            <p className="mt-2 font-display text-3xl leading-none sm:text-5xl">{next.name}</p>
           </div>
           <span className="grid size-14 shrink-0 place-items-center rounded-full bg-ivory text-ink transition-transform duration-500 group-hover:translate-x-1 group-hover:-rotate-45">
             <ArrowRight className="size-5" />

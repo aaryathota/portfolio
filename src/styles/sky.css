@@ -1,0 +1,192 @@
+/* Sky hero + loader. Cards are placed by src/lib/ring.ts; this file is looks and layout. */
+
+.sky-hero {
+  display: flex;
+  flex-direction: column;
+  min-height: max(100svh, 37rem);
+  padding: 4.75rem clamp(0.75rem, 1.4vw, 1.25rem) 0;
+}
+.sky-panel {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 21rem;
+  overflow: hidden;
+  border-radius: 28px;
+  isolation: isolate;
+  background: #a9b0f7;
+}
+.sky-bg { position: absolute; inset: 0; background: #a9b0f7 url('/img/sky.webp') 50% 72% / cover no-repeat; }
+
+/* one bank: tall at both ends, low in the middle, so the arch rises out of it */
+.sky-cloud {
+  position: absolute;
+  inset: auto 0 0;
+  height: min(27vw, 66%);
+  pointer-events: none;
+  background: url('/img/clouds.webp') 0 100% / 100% 100% repeat-x;
+  transform-origin: 50% 100%;
+}
+.sky-panel .sky-cloud { inset-inline: -3%; background-size: 94.34% 100%; background-position: 50% 100%; animation: cloud-sway 26s ease-in-out infinite alternate; animation-play-state: paused; }
+.sky-panel[data-live="true"] .sky-cloud { animation-play-state: running; }
+@keyframes cloud-sway { to { transform: translate3d(1.6%, 0, 0) scale(1.03); } }
+
+/* loose petals drifting across the sky */
+.sky-petal {
+  position: absolute;
+  left: var(--x);
+  top: -4%;
+  width: var(--s);
+  height: calc(var(--s) * 0.62);
+  border-radius: 90% 10% 80% 20%;
+  background: var(--c);
+  opacity: 0;
+  animation: petal var(--d) linear var(--w) infinite;
+}
+@keyframes petal {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0); }
+  12%, 80% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate3d(-22vw, 72svh, 0) rotate(540deg); }
+}
+
+/* ── the arch ── */
+.sky-stage { position: absolute; inset: 0; perspective: 1100px; pointer-events: none; }
+.sky-stage-live { pointer-events: auto; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.sky-stage-live[data-drag] { cursor: grabbing; }
+.sky-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.sky-card {
+  position: absolute;
+  left: calc(var(--cw) / -2);
+  top: calc(var(--cw) * -0.8);
+  width: var(--cw);
+  height: calc(var(--cw) * 1.6);
+  transform-style: preserve-3d;
+  will-change: transform;
+  visibility: hidden; /* until ring.ts places it */
+}
+.sky-card[hidden] { display: none; }
+.sky-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: calc(var(--cw) * 0.085);
+  padding: calc(var(--cw) * 0.085) calc(var(--cw) * 0.085) 0;
+  box-shadow: 0 14px 28px -14px rgb(58 36 110 / 0.55);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.sky-card-name { font: 600 calc(var(--cw) * 0.158) / 1 var(--font-display); letter-spacing: -0.045em; }
+.sky-card-detail { margin-top: calc(var(--cw) * 0.045); font-size: calc(var(--cw) * 0.083); line-height: 1.2; opacity: 0.88; }
+.sky-face img {
+  flex: 1 1 0;
+  min-height: 0;
+  width: calc(100% + var(--cw) * 0.085);
+  max-width: none;
+  margin-top: calc(var(--cw) * 0.09);
+  object-fit: cover;
+  object-position: 0 0;
+  border-radius: calc(var(--cw) * 0.05) 0 0 0;
+}
+.sky-face[data-plain] { justify-content: flex-end; padding-bottom: calc(var(--cw) * 0.1); }
+.sky-face[data-plain] .sky-card-name { font-size: calc(var(--cw) * 0.165); }
+.sky-chip {
+  position: absolute;
+  left: calc(var(--cw) * 0.085);
+  bottom: calc(var(--cw) * 0.07);
+  border-radius: 99px;
+  padding: 0.25em 0.6em;
+  background: #fff6e4;
+  color: #1c1738;
+  font-size: max(8.5px, calc(var(--cw) * 0.072));
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.sky-back { transform: rotateY(180deg); display: grid; place-items: center; padding: 0; }
+.sky-back span { font: 600 calc(var(--cw) * 0.55) / 1 var(--font-display); }
+.sky-stage-live .sky-card:focus-visible { outline: none; }
+.sky-stage-live .sky-card:focus-visible .sky-face { outline: 3px solid #1c1738; outline-offset: 3px; }
+
+.sky-pause {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #fffaf0;
+  color: #1c1738;
+  transition: background-color 0.25s, color 0.25s;
+}
+.sky-pause svg { width: 1rem; height: 1rem; }
+.sky-pause:hover { background: #1c1738; color: #fffaf0; }
+
+/* ── words under the panel ── */
+.sky-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding: clamp(1.1rem, 2.6svh, 1.75rem) clamp(0.25rem, 1vw, 0.9rem) clamp(1.25rem, 3svh, 2rem);
+}
+.sky-lead { max-width: 22em; font: 500 clamp(1.6rem, 2.85vw, 2.8rem) / 1.17 var(--font-display); letter-spacing: -0.045em; text-wrap: pretty; }
+.sky-lead a { padding-inline: 0.05em; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 0.45s var(--ease-out-expo), color 0.2s; background: linear-gradient(var(--u), var(--u)) 0 94% / 100% 0.1em no-repeat; }
+@media (hover: hover) { .sky-lead a:hover { background-size: 100% 100%; color: var(--on, #1c1738); } }
+.sky-side { flex-shrink: 0; }
+.sky-sub { margin-bottom: 0.9rem; font-size: 0.9375rem; line-height: 1.45; color: var(--color-muted); }
+.sky-ctas { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* the words come up as the wheel opens into the arch */
+.sky-foot > * { transition: transform 1s var(--ease-out-expo) 0.45s, opacity 0.7s ease 0.45s; }
+.sky-foot > :last-child { transition-delay: 0.58s; }
+.sky-hero[data-shown="false"] .sky-foot > * { transform: translateY(22px); opacity: 0; transition: none; }
+
+.sky-word { display: inline-block; transition: transform 0.9s var(--ease-out-expo), opacity 0.5s; transition-delay: calc(0.45s + var(--i) * 32ms); }
+.sky-hero[data-shown="false"] .sky-word { transform: translateY(0.9em) rotate(7deg); opacity: 0; transition: none; }
+
+/* ── loader ── */
+.sky-loader { position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer; touch-action: none; color: #1c1738; }
+.sky-scene { position: absolute; inset: 0; overflow: hidden; }
+.sky-loader-panel { position: absolute; }
+.sky-night, .sky-flash { position: absolute; inset: -2%; opacity: 0; pointer-events: none; will-change: opacity; }
+.sky-flash { background: radial-gradient(circle at 50% 62%, #fffdf2 0 22%, #ffe9b0 48%, rgb(255 190 140 / 0.55)); }
+.sky-night {
+  background:
+    radial-gradient(circle, #fff 0 1px, transparent 1.6px) 20px 30px / 190px 170px,
+    radial-gradient(circle, #ffe9c7 0 1.4px, transparent 2px) 110px 90px / 310px 270px,
+    radial-gradient(circle, #cfd4ff 0 0.8px, transparent 1.4px) 60px 140px / 130px 210px,
+    linear-gradient(rgb(14 10 40 / 0.97), rgb(38 24 84 / 0.94) 60%, rgb(110 48 104 / 0.88));
+}
+.sky-loader .sky-bg, .sky-loader .sky-cloud { will-change: transform; }
+.sky-loader-ui {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 clamp(1.25rem, 3.4vw, 3rem) max(1.25rem, env(safe-area-inset-bottom));
+  font: 500 0.9375rem / 1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.sky-loader-ui > * { min-height: 2.5rem; border-radius: 99px; background: #fffaf0; color: #1c1738; padding: 0 1rem; }
+.sky-loader-ui button { cursor: pointer; font-family: inherit; }
+.sky-loader-ui .sky-count { color: inherit; background: none; padding: 0; font-size: clamp(4.5rem, 13vw, 11rem); font-weight: 500; line-height: 0.8; letter-spacing: -0.09em; transform-origin: 100% 100%; }
+
+@media (max-width: 719px) {
+  .sky-hero { padding-top: 4.5rem; }
+  .sky-panel { border-radius: 22px; }
+  .sky-cloud { height: 42%; background-size: 200% 100%; background-position: 50% 100%; }
+  .sky-panel .sky-cloud { background-size: 188.68% 100%; }
+  .sky-foot { flex-direction: column; align-items: stretch; }
+  .sky-ctas > * { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-petal { display: none; }
+}
+
+/* the coloured underlines draw themselves once their words are up */
+.sky-hero[data-shown="false"] .sky-lead a { background-size: 0 0.1em; transition: none; }
+.sky-hero[data-shown="true"] .sky-lead a { animation: underline-in 0.7s var(--ease-out-expo) 1.25s backwards; }
+@keyframes underline-in { from { background-size: 0 0.1em; } }

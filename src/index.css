@@ -1,61 +1,57 @@
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
-@import "@fontsource/rubik/latin-900.css";
-@import "@fontsource/instrument-serif/400.css";
-@import "@fontsource/instrument-serif/400-italic.css";
 @import "./styles/transitions.css";
+@import "./styles/sky.css";
+@import "./styles/page.css";
 
-/* ── Design tokens: Darkroom (Hallmark theme, colourway amber) ──
-   A print room with the lights off. Warm print-black ground stepped by
-   lightness (paper 12.5 / 16 / 20.5), fibre-white ink, one amber safelight.
-   Names kept from the first theme so every component follows:
-   ink = the ground (dark text on light fills), ink-2 / surface / surface-2 =
-   the lighter steps, ivory = the ink (text), coral = the amber safelight,
-   coral-soft = its deep step. WhatsApp green stays reserved for the
-   free-mockup CTA. Radius is 0 everywhere. See DESIGN.md. */
+/* ── Design tokens: sunset on paper ──
+   Cool paper, night-indigo ink, flat sunset colours. Token names are kept from
+   the first theme so every component follows: ink = the ground, ivory = the
+   text, coral = the accent (readable as text on paper). `.on-night` and
+   `.on-dark` in styles/page.css flip them for dark areas. WhatsApp green stays
+   reserved for the free-mockup button. See DESIGN.md. */
 @theme {
-  --color-ink: oklch(12.5% 0.008 55);
-  --color-ink-2: oklch(16% 0.009 55 / 0.9);
-  --color-surface: oklch(16% 0.009 55 / 0.94);
-  --color-surface-2: oklch(20.5% 0.01 55 / 0.96);
-  --color-line: oklch(29% 0.01 55);
-  --color-ivory: oklch(92% 0.012 78);
-  --color-ivory-2: oklch(80% 0.012 75);
-  --color-muted: oklch(68% 0.012 65);
-  --color-coral: oklch(73% 0.15 58);
-  --color-coral-soft: oklch(50% 0.11 52);
-  --color-sea: oklch(64% 0.012 65);
-  --color-bloom: oklch(73% 0.15 58);
-  --color-lavender: oklch(80% 0.012 75);
+  --color-ink: #f7f6fb;
+  --color-ink-2: #efedf8;
+  --color-surface: #ffffff;
+  --color-surface-2: #e9e6f4;
+  --color-line: #d8d4e8;
+  --color-ivory: #1c1738;
+  --color-ivory-2: #3a3260;
+  --color-muted: #5b5574;
+  --color-coral: #c23d1a;
+  --color-coral-soft: #a63212;
+  --color-sea: #5b5574;
+  --color-bloom: #c23d1a;
+  --color-lavender: #3a3260;
   --color-wa: #25d366;
   --color-wa-ink: #06301a;
 
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-serif: var(--font-display);
+  --font-display: var(--font-sans);
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
-  --font-poster: "Rubik", ui-sans-serif, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
-  h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.012em; }
-  h3 { font-family: var(--font-sans); font-weight: 500; letter-spacing: -0.01em; }
+  h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.05em; }
+  h3 { font-family: var(--font-sans); font-weight: 500; letter-spacing: -0.025em; }
 }
 
-/* Transitions.dev token overrides, tuned for the dark theme */
+/* Everything in the display role: one family, tight and medium weight */
+.font-display { font-weight: 500; letter-spacing: -0.045em; }
+
+/* Transitions.dev token overrides */
 :root {
-  --shimmer-base: oklch(64% 0.012 65);
-  --shimmer-highlight: oklch(92% 0.012 78);
+  --em: #d1461f;
   --tilt-glare-opacity: 0.5;
 }
 
 html {
-  /* Shown only until the forest photo paints (see ForestBackdrop). */
-  background-color: oklch(12.5% 0.008 55);
+  background-color: var(--color-ink);
   color: var(--color-ivory);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -74,66 +70,10 @@ body { font-family: var(--font-sans); overflow-x: clip; }
   border-radius: 6px;
 }
 
-/* Film grain — a single static SVG, no animation cost */
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.serif-em { font-family: var(--font-display); font-style: italic; font-weight: 400; }
-
-/* Headline line mask used by the GSAP reveal */
-.line-mask { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-.line-mask > span { display: inline-block; will-change: transform; }
-
-/* Slow drifting light behind the hero */
-@keyframes drift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(4%, -3%, 0) scale(1.08); }
-}
-.glow-drift { animation: drift 18s ease-in-out infinite; }
-
-@keyframes marquee { to { transform: translateX(-50%); } }
-.marquee-track { animation: marquee 40s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-
-@keyframes pulse-ring {
-  0% { transform: scale(1); opacity: 0.6; }
-  100% { transform: scale(2.2); opacity: 0; }
-}
-.pulse-dot::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background: currentColor;
-  animation: pulse-ring 1.8s var(--ease-smooth) infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-}
-
-@keyframes scrollcue {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(200%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btn-liquid .liquid-body { animation: none; }
-}
-
-/* ── Smoked glass: every surface sits over the forest photo ───── */
-.bg-ink-2, .bg-surface, .bg-surface-2 {
-  -webkit-backdrop-filter: blur(14px) saturate(1.15);
-  backdrop-filter: blur(14px) saturate(1.15);
 }

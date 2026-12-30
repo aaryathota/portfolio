@@ -1,36 +1,28 @@
-import { motion } from 'framer-motion'
 import { toolGroups } from '../../data/content'
 import { SectionHeading } from '../ui/SectionHeading'
-import { rise, stagger } from '../../lib/motion'
+import { Reveal } from '../ui/Reveal'
+
+const DOTS = ['#ff7f5c', '#ffc83d', '#6a55d9', '#3fa796']
 
 export function Tools() {
   return (
-    <section aria-labelledby="tools-title" className="px-4 py-24 sm:px-8 sm:py-28">
-      <div className="mx-auto max-w-6xl">
+    <section aria-labelledby="tools-title" className="sect !pt-0">
+      <div className="wrap">
         <SectionHeading
           id="tools-title"
-          eyebrow="Tools I use"
-          title={<>Modern, proven tools — <span className="serif-em">chosen for your project.</span></>}
-          intro="You don’t need to know any of these. They’re here so you know your project is built on solid, current technology."
+          title={<>Solid tools, <span className="tint">picked for the job.</span></>}
+          intro="You don’t need to know any of these. They’re here so you know your project is built on current, proven technology."
         />
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-          className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {toolGroups.map((g) => (
-            <motion.div key={g.label} variants={rise} className="rounded-3xl border border-line bg-ink-2 p-6">
-              <h3 className="text-[13px] text-coral">{g.label}</h3>
-              <ul className="mt-4 flex flex-wrap gap-1.5">
-                {g.items.map((t) => (
-                  <li key={t} className="rounded-full border border-line px-3 py-1.5 text-sm text-ivory/85 transition-colors hover:border-ivory/30">{t}</li>
-                ))}
-              </ul>
-            </motion.div>
+        <dl className="mt-12 border-b border-line">
+          {toolGroups.map((g, i) => (
+            <Reveal key={g.label} y={16}>
+              <div className="grid gap-x-10 gap-y-2 border-t border-line py-6 lg:grid-cols-[17rem_1fr] lg:items-baseline">
+                <dt className="flex items-center gap-2.5 text-[15px] text-muted"><span className="size-2.5 rounded-full" style={{ background: DOTS[i] }} aria-hidden="true" />{g.label}</dt>
+                <dd className="font-display text-[clamp(1.3rem,2.2vw,2rem)] leading-[1.22]">{g.items.join(', ')}</dd>
+              </div>
+            </Reveal>
           ))}
-        </motion.div>
+        </dl>
       </div>
     </section>
   )

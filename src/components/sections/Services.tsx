@@ -1,97 +1,80 @@
-import { useState } from 'react'
+import { useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { services } from '../../data/content'
+import { services, type Service } from '../../data/content'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Reveal } from '../ui/Reveal'
 import { WhatsAppButton } from '../ui/Buttons'
 
-/**
- * Desktop: an index list on the left drives a large detail panel (hover or focus to switch).
- * Mobile: every service renders as its own card — no hidden content behind taps.
- */
+const TINTS = [['#2f4fc4', '#fff6e4'], ['#ff8a68', '#1c1738'], ['#ffc83d', '#1c1738'], ['#6a55d9', '#ffffff'], ['#b5e6d4', '#0c3a37'], ['#f6b8d0', '#1c1738'], ['#1c1738', '#fff6e4']]
+const tint = (i: number) => ({ background: TINTS[i][0], color: TINTS[i][1] })
+
+function Detail({ s }: { s: Service }) {
+  return (
+    <>
+      <p className="text-xl leading-snug sm:text-2xl">{s.what}</p>
+      <dl className="mt-7 grid gap-5 sm:grid-cols-2 sm:gap-8">
+        <div><dt className="text-sm font-medium">The problem</dt><dd className="mt-1.5 leading-relaxed opacity-90">{s.problem}</dd></div>
+        <div><dt className="text-sm font-medium">What you gain</dt><dd className="mt-1.5 leading-relaxed">{s.gain}</dd></div>
+      </dl>
+    </>
+  )
+}
+
+/** Desktop: a list drives one large coloured panel. Phones: every service is its own card, nothing hidden. */
 export function Services() {
   const [active, setActive] = useState(0)
   const s = services[active]
+  const onKey = (e: KeyboardEvent) => {
+    const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]
+    if (!d) return
+    e.preventDefault()
+    document.getElementById(`svc-tab-${(active + d + services.length) % services.length}`)?.focus()
+  }
 
   return (
-    <section id="services" aria-labelledby="services-title" className="px-4 py-24 sm:px-8 sm:py-32">
-      <div className="mx-auto max-w-6xl">
+    <section id="services" aria-labelledby="services-title" className="sect">
+      <div className="wrap">
         <SectionHeading
           id="services-title"
-          eyebrow="Services"
-          title={<>What I can build <span className="serif-em">for your business.</span></>}
-          intro="Each service starts with the problem it solves. If you’re not sure which one you need, tell me what’s going wrong and I’ll suggest the simplest fix."
+          title={<>What I can build <span className="tint">for your business.</span></>}
+          intro="Not sure which one you need? Tell me what’s going wrong and I’ll suggest the simplest fix."
         />
 
-        {/* Desktop */}
-        <div className="mt-16 hidden gap-10 lg:grid lg:grid-cols-[0.95fr_1.05fr]">
-          <ul role="tablist" aria-label="Services" aria-orientation="vertical" className="border-t border-line">
+        <div className="mt-16 hidden gap-12 lg:grid lg:grid-cols-[0.9fr_1.1fr]">
+          <div role="tablist" aria-label="Services" aria-orientation="vertical" className="border-b border-line" onKeyDown={onKey}>
             {services.map((sv, i) => (
-              <li key={sv.title} role="presentation">
-                <button
-                  role="tab"
-                  id={`svc-tab-${i}`}
-                  aria-selected={active === i}
-                  aria-controls="svc-panel"
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  onClick={() => setActive(i)}
-                  className="group flex w-full items-center gap-5 border-b border-line py-5 text-left"
-                >
-                  <span className={`text-[13px] transition-colors ${active === i ? 'text-coral' : 'text-muted'}`}>{String(i + 1).padStart(2, '0')}</span>
-                  <span className={`text-2xl tracking-tight transition duration-500 ease-[var(--ease-out-expo)] ${active === i ? 'translate-x-2 text-ivory' : 'text-ivory/45 group-hover:text-ivory/80'}`}>
-                    {sv.title}
-                  </span>
-                  <sv.icon className={`ml-auto size-5 transition duration-500 ${active === i ? 'text-coral opacity-100' : 'opacity-0'}`} aria-hidden="true" />
-                </button>
-              </li>
+              <button
+                key={sv.title} role="tab" id={`svc-tab-${i}`} aria-selected={active === i} aria-controls="svc-panel" tabIndex={active === i ? 0 : -1}
+                onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)}
+                className="svc-tab" style={{ '--dot': TINTS[i][0] } as CSSProperties}
+              >{sv.title}</button>
             ))}
-          </ul>
-
-          <div id="svc-panel" role="tabpanel" aria-labelledby={`svc-tab-${active}`} className="relative min-h-[30rem] overflow-hidden rounded-[28px] border border-line bg-surface p-10">
-            <AnimatePresence mode="wait">
+          </div>
+          <div id="svc-panel" role="tabpanel" aria-labelledby={`svc-tab-${active}`} className="relative overflow-hidden rounded-[36px]">
+            <AnimatePresence initial={false}>
               <motion.div
-                key={s.title}
-                initial={{ opacity: 0, y: 16, filter: 'blur(6px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: -10, filter: 'blur(6px)' }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="relative flex h-full flex-col"
+                key={active} style={tint(active)}
+                initial={{ clipPath: 'inset(100% 0% 0% 0%)' }} animate={{ clipPath: 'inset(0% 0% 0% 0%)' }} exit={{ opacity: 0.999 }}
+                transition={{ duration: 0.6, ease: [0.65, 0, 0.076, 1] }}
+                className="absolute inset-0 flex flex-col p-10"
               >
-                <s.icon className="size-9 text-coral" aria-hidden="true" />
-                <h3 className="mt-6 font-display text-5xl leading-none">{s.title}</h3>
-                <p className="mt-5 text-lg leading-relaxed text-ivory/85">{s.what}</p>
-                <dl className="mt-8 grid gap-6 sm:grid-cols-2">
-                  <div>
-                    <dt className="text-[13px] text-muted">The problem</dt>
-                    <dd className="mt-2 leading-relaxed text-muted">{s.problem}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[13px] text-coral">What you gain</dt>
-                    <dd className="mt-2 leading-relaxed text-ivory">{s.gain}</dd>
-                  </div>
-                </dl>
-                <div className="mt-auto pt-10">
-                  <WhatsAppButton size="md" label={`Ask about ${s.title.toLowerCase()}`} message={`Hi Aarya! I saw your portfolio and I'm interested in ${s.title.toLowerCase()} for my business. Could we discuss a free mockup?`} />
+                <s.icon className="mb-auto size-14" strokeWidth={1.25} aria-hidden="true" />
+                <Detail s={s} />
+                <div className="mt-8">
+                  <WhatsAppButton size="md" label="Ask about this" message={`Hi Aarya! I saw your portfolio and I'm interested in ${s.title.toLowerCase()} for my business. Could we discuss a free mockup?`} />
                 </div>
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
 
-        {/* Mobile & tablet */}
         <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:hidden">
           {services.map((sv, i) => (
-            <Reveal as="li" key={sv.title} delay={(i % 2) * 0.05}>
-              <article className="h-full rounded-3xl border border-line bg-surface p-6">
-                <div className="flex items-center justify-between">
-                  <sv.icon className="size-6 text-coral" aria-hidden="true" />
-                  <span className="text-[13px] text-muted">{String(i + 1).padStart(2, '0')}</span>
-                </div>
-                <h3 className="mt-5 text-2xl font-medium tracking-tight">{sv.title}</h3>
-                <p className="mt-2 leading-relaxed text-ivory/85">{sv.what}</p>
-                <p className="mt-4 text-sm leading-relaxed text-muted"><span className="text-ivory/60">Problem: </span>{sv.problem}</p>
-                <p className="mt-2 text-sm leading-relaxed text-ivory"><span className="text-coral">You gain: </span>{sv.gain}</p>
+            <Reveal as="li" key={sv.title}>
+              <article className="svc-card h-full rounded-[28px] p-6" style={tint(i)}>
+                <sv.icon className="size-9" strokeWidth={1.4} aria-hidden="true" />
+                <h3 className="mb-3 mt-8 font-display text-3xl leading-none">{sv.title}</h3>
+                <Detail s={sv} />
               </article>
             </Reveal>
           ))}

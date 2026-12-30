@@ -1,78 +1,45 @@
 # Design system: Aarya Thota portfolio
 
-This file documents what is actually built. The tokens live in `src/index.css` (`@theme`). Change them there and every section follows.
+What is actually built. Tokens live in `src/index.css` (`@theme`); change them there and every section follows.
 
 ## Direction
 
-Warm, cinematic and in full colour, after the Roughcut reference. The owner asked for colour everywhere (portrait, forest walk, backdrop), soft type instead of condensed capitals, and rounded controls. The warm dark ground and the single amber accent stay from the Darkroom pass; its black-and-white prints, condensed capitals and square corners were dropped on the owner's request (21 Dec 2026).
+"C Throw", chosen by the owner on 30 Dec 2026 from three sketches: cool paper, night-indigo ink, flat sunset colours, one professional typeface, and things you can grab, flick and throw. Layout spirit from landonorris.com. No forest, no all-blue sky, no oversized name.
 
-## Colour tokens
-
-Defined in `src/index.css` (`@theme`). Token names are kept from the first theme so every component follows.
+## Colour
 
 | Token | Value | Role |
 |---|---|---|
-| `ink` | oklch(12.5% 0.008 55) | The ground; dark text on light fills |
-| `ink-2`, `surface`, `surface-2` | oklch 16% / 16% / 20.5% | Lighter steps for panels; depth is lightness, never shadow or glow |
-| `line` | oklch(29% 0.01 55) | 1px hairline rules |
-| `ivory` / `ivory-2` | oklch 92% / 80% | Ink, and the quieter second line of a heading (`.serif-em`) |
-| `muted` | oklch(68% 0.012 65) | Captions, labels, secondary text |
-| `coral` / `coral-soft` | oklch(73% 0.15 58) / oklch(50% 0.11 52) | The amber safelight: a number, an active state, a link on hover. Never a section, wash or heading |
-| `wa` / `wa-ink` | #25d366 / #06301a | WhatsApp CTA only |
+| `ink` | #f7f6fb | The ground (the name is kept from the first theme) |
+| `ink-2`, `surface`, `surface-2` | #efedf8, #ffffff, #e9e6f4 | Panels |
+| `line` | #d8d4e8 | Rules |
+| `ivory` | #1c1738 | Text |
+| `muted` | #5b5574 | Secondary text |
+| `coral` | #c23d1a | Accent, readable on paper |
+| `--em` | per area | Second half of a heading (`.tint`) |
+| `wa` | #25d366 | WhatsApp buttons only |
 
-## Typography
+`.on-night` and `.on-dark` (`src/styles/page.css`) flip the tokens for dark areas and coded previews. Flat section colours: #ffc83d, #ff8a68, #2f4fc4, #6a55d9, #b5e6d4, #f6b8d0.
 
-- **Display:** Instrument Serif (`font-display`, `--font-serif` aliases it). `h1`/`h2` are serif at 400 in sentence case; `.serif-em` sets the italic accent phrase.
-- **Body and UI:** Geist (`font-sans`); `h3` in Geist 500. The hero headline is Geist semibold with one italic serif word, as in the reference.
-- **Meta:** Geist Mono, only in the hero's skills band and note, and inside the coded interface previews.
+## Type
 
-## Layout & spacing
-
-- **Containers:** `max-w-6xl` (72 rem), centred. Side padding is `px-4` on phones and `px-8` from `sm`.
-- **Sections:** `py-24` on phones, `py-28` to `py-32` from `sm`.
-- **Grids:** 1 column on phones, then 2 (`sm`, 640 px), then 3–4 (`lg`, 1024 px). Panel grids use `gap-px` on a `bg-line` parent for hairline dividers.
-- **Breakpoints:** Tailwind defaults: `sm` 640, `md` 768, `lg` 1024, `xl` 1280. The hero photo switches layout at `lg`:
-  - Phones: full width across the top 62 %, fading out downward.
-  - From `lg`: anchored right, fading in from the left.
-
-## Components
-
-- **Buttons:** `WhatsAppButton` is a green pill; hover turns it off-white. It appears in the hero, the mid-page CTA, the contact section and the floating FAB, which shows after 0.7 viewport heights. Secondary links are mono uppercase with a hairline underline.
-- **Cards:**
-  - `rounded-3xl`, `border-line`, `bg-ink-2`.
-  - Hover moves to `surface-2`.
-  - `TiltCard` is used for photos and has a glare at 50 %.
-- **Chips:** `rounded-full`, `border-line`, mono 11 px.
-- **Timeline (Experience):** a left hairline with ring dots.
-  - Each entry has the org name (Geist), the role (serif italic) and a description.
-  - Dates appear only when they are known.
-- **Navigation:** a floating pill nav (Work, Services, Process, About, Experience, FAQ) with the WhatsApp pill on the right. On phones it becomes a menu sheet.
-- **Shadows:** none. Depth comes from tone steps (`ink` → `ink-2` → `surface-2`), hairlines and photography.
+Geist for everything; Geist Mono only in the loader counter and coded previews. Headings (`.big`) 600 at -0.055em, `.font-display` 500 at -0.045em, body 400.
 
 ## Motion
 
-| Pattern | Where | Spec |
+| Pattern | Where | Behaviour |
 |---|---|---|
-| Liquid portrait | Opening screen (`LiquidPortraitHero`, WebGL) | Poster layout after the SYLVE reference, in full colour. Aarya's portrait fills the screen, uncovered from below, and the pointer ripples it. Top-left: "Built to bring you customers." in Instrument Serif, rising line by line. Top-right: what he does, a green WhatsApp pill and a "See the work" link. Along the bottom: AARYA in Rubik Black (rounded heavy, `--font-poster`), fitted edge to edge with SVG text. Thin contour lines (after landonorris.com) draw in once over the photo. Nothing is centred. Reduced motion: still photo, no reveals. |
-| Journey hero | Below the portrait (`JourneyHero`, WebGL) | Adapted from Forest Passage Hero. Scroll drives a camera up one 2160×3840 aerial photo; a depth map lets the crowns slide against the forest floor, with mist on three depths and a landing tilt at the cabins. Eight stops, each with role, headline, a short factual paragraph and tags, roll through line masks; the trail line fills and lights a dot per stop. Starts after the preloader. Falls back to a panning image without WebGL. Reduced motion shows the still photo with every stop listed. |
-| Project scenes | Work cards (`ProjectScene`) | Each frame opens out of an inset mask with a 1.12→1 image settle. Real screenshots behind it take a per-project shape: a fan (Ember), layered pages (PS-HOV), floating panels with parallax (Placement Portal). Coded previews lean back from 14°. Pointer tilt ±5–7°, hover spreads the layers. The name and headline rise out of line masks. |
-| Nav pill | Desktop nav | One shared `layoutId` pill glides between links on a spring. |
-| Forest backdrop | Every page (`ForestBackdrop`) | Fixed photo under all content. After the hero walk ends at the cabins, the photo drifts slowly back down the trail over the rest of the page (spring-smoothed). Reduced motion: a still frame. |
-| Work ring | Before Work (`WorkRing`) | Sticky 420vh stage. 18 tiles (real screenshots and real workplaces) gather from a fixed scatter into a ring, turn 200°, then flatten into a wide arc; the centre headline changes four times. Screenshot tiles link to their case study. Reduced motion shows the ring still. |
-| Reveal | All sections | `rise`: opacity 0→1, y 24→0, 0.8 s, `cubic-bezier(0.16,1,0.3,1)`, stagger 0.08 s |
-| Page transition | Route change | Off-white curtain wipe, 0.95 s |
-| Smooth scroll | Global | Lenis |
+| Loader | `Loader.tsx` | Night to sunrise in 3.7 s, once per session (every refresh in local preview): the deck lands, bursts at the viewer, fans out, becomes a wheel that swings upright, then a flash at 100% and the camera pushes through into the hero arch. Click or key skips. |
+| Arch | `HeroCarousel.tsx`, `lib/ring.ts` | Cards float and turn. The one nearest the mouse stands up and turns to face it. Drag to spin, flick to coast, arrow keys, pause button. |
+| Project deck | `ProjectDeck.tsx` | Drag or click the top card to throw it to the back. The list and the arrow buttons do the same. |
+| Cursor label | `CursorLabel.tsx` | Follows the mouse and names the action. Add `data-cursor="…"` to any element, and `data-cursor-tone` for its colour. Mouse only. |
+| Career strip | `Career.tsx` | Travels sideways with the scroll; a swipe on phones. |
+| Heading wipe | `SectionHeading.tsx` | A colour block paints each line once. |
 
-**Reduced motion.** The hero shows the still forest with every stop listed; the work ring stands still. CSS animations collapse to 0.001 ms. No content is ever hidden behind an animation.
+Reduced motion: no loader, a still arch, the deck changes card without flying, the career strip scrolls normally.
 
-## Content rules (from CLAUDE.md)
+## Content rules
 
-- Never fabricate projects, roles, dates, metrics or testimonials. The Experience section shows only resume facts.
+- Never fabricate projects, roles, dates, metrics or testimonials.
 - No prices anywhere.
 - Flint, AEGIS and the JARVIS preview stay labelled "Interface preview".
-
-## Assets
-
-- `public/work/*.webp`: real 1600×1000 screenshots. The Ember Coffee House set (`cafe-hero`, `cafe-menu`, `cafe-visit`) was recaptured from the GitHub repo running locally.
-- The hero scene has no image assets. It is drawn procedurally from a fixed seed, so it is identical on every visit.
-- `public/img/aarya-about-crop.webp`: the About photo, in colour, cropped above the sunglasses.

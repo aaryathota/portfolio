@@ -7,11 +7,11 @@ import { WhatsAppIcon } from './ui/icons'
 import { scrollToId } from '../lib/scroll'
 
 const links = [
+  { id: 'experience', label: 'Experience' },
   { id: 'work', label: 'Work' },
   { id: 'services', label: 'Services' },
   { id: 'process', label: 'Process' },
   { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
   { id: 'faq', label: 'FAQ' },
 ]
 
@@ -38,16 +38,15 @@ export function Nav() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-2.5 sm:px-5">
       <nav
         aria-label="Main"
-        className={`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border pl-4 pr-1.5 transition duration-500 ease-[var(--ease-smooth)] ${
-          scrolled || open ? 'border-line bg-ink/95' : 'border-transparent bg-transparent'
+        className={`mx-auto flex h-14 items-center justify-between rounded-full border pl-4 pr-1.5 transition-[max-width,background-color,border-color] duration-700 ease-[var(--ease-smooth)] ${
+          scrolled || open ? 'max-w-5xl border-line bg-ink' : 'max-w-[120rem] border-transparent bg-transparent'
         }`}
       >
         <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5">
-          <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-ivory font-display text-lg leading-none text-ink">a</span>
-          <span className="text-[15px] font-medium tracking-tight">{site.name}<span className="sr-only">, home</span></span>
+          <span className="whitespace-nowrap text-[1.0625rem] font-medium tracking-[-0.025em] leading-none">{site.name}<span className="sr-only">, home</span></span>
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex" onPointerLeave={() => setHover(null)}>
@@ -58,7 +57,7 @@ export function Nav() {
                 <motion.span
                   layoutId="nav-pill"
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-full bg-coral/12 ring-1 ring-coral/25"
+                  className="absolute inset-0 rounded-full bg-ivory"
                   transition={{ type: 'spring', stiffness: 380, damping: 30, mass: 0.7 }}
                 />
               )}
@@ -66,7 +65,7 @@ export function Nav() {
                 onClick={() => go(l.id)}
                 onPointerEnter={() => setHover(l.id)}
                 onFocus={() => setHover(l.id)}
-                className="relative rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:text-ivory focus-visible:text-ivory"
+                className="relative whitespace-nowrap rounded-full px-2.5 py-2 lg:px-3.5 text-sm text-muted transition-colors hover:text-ink focus-visible:text-ink"
               >
                 {l.label}
               </button>
@@ -79,10 +78,10 @@ export function Nav() {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative inline-flex rounded-full h-11 items-center gap-2 bg-wa pl-3 pr-4 text-sm font-medium leading-none text-wa-ink transition-[transform,background-color,color] duration-300 hover:bg-ivory hover:text-ink active:scale-[0.97]"
+            className="relative inline-flex rounded-full h-11 items-center gap-2 bg-wa pl-3 pr-4 text-sm font-medium leading-none text-wa-ink transition-[transform,background-color,color] duration-300 hover:bg-[#ffc83d] hover:text-[#1c1738] active:scale-[0.97]"
           >
             <WhatsAppIcon className="relative size-[18px]" />
-            <span className="relative hidden min-[380px]:inline">WhatsApp me</span>
+            <span className="relative hidden whitespace-nowrap min-[380px]:inline">WhatsApp me</span>
           </a>
           <button
             onClick={() => setOpen((o) => !o)}

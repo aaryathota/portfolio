@@ -1,41 +1,19 @@
 import { Reveal } from '../ui/Reveal'
 import { TiltCard } from '../ui/TiltCard'
+import { WipeHeading } from '../ui/SectionHeading'
+import { ArrowButton } from '../ui/Buttons'
 import { site } from '../../config/site'
 import { asset } from '../../lib/asset'
-
+import { scrollToId } from '../../lib/scroll'
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="px-4 py-24 sm:px-8 sm:py-32">
-      <div className="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <Reveal className="mx-auto w-full max-w-sm lg:sticky lg:top-28">
-          <TiltCard max={7} cardClassName="!rounded-[28px]">
-            <img
-              src={asset('img/aarya-about-crop.webp')}
-              alt="Aarya Thota standing outdoors in Mumbai, wearing a patterned kurta"
-              width={504}
-              height={630}
-              loading="lazy"
-              decoding="async"
-              className="aspect-[4/5] w-full rounded-[28px] object-cover"
-            />
-          </TiltCard>
-          <p className="mt-4 text-center text-[13px] text-muted">{site.location}</p>
-        </Reveal>
-
+    <section id="about" aria-labelledby="about-title" className="sect">
+      <div className="wrap grid items-end gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:gap-20">
         <div>
-          <Reveal>
-            <p className="flex items-center gap-3 text-[13px] text-coral">
-              <span className="h-px w-8 bg-coral/60" aria-hidden="true" /> About me
-            </p>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h2 id="about-title" className="mt-5 text-balance text-[clamp(2.2rem,5vw,3.8rem)] leading-[0.95]">
-              Hi, I’m Aarya. <span className="serif-em">I build the whole thing.</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <div className="mt-7 space-y-5 text-lg leading-relaxed text-muted">
+          <WipeHeading id="about-title">Hi, I’m Aarya. <span className="tint">I build the whole thing.</span></WipeHeading>
+          <Reveal delay={0.1}>
+            <div className="mt-8 max-w-2xl space-y-5 text-lg leading-relaxed text-muted">
               <p>
                 I’m a developer and designer based in Breach Candy, Mumbai. I handle everything from the first sketch to the live
                 site: design, front end, back end, database and deployment.
@@ -45,18 +23,22 @@ export function About() {
                 in <span className="text-ivory">Deloitte’s SAP practice</span> turning business requirements into technical plans, and I’m currently a
                 full-stack developer intern at <span className="text-ivory">Runtime Solutions</span>. I study Information Technology at KJ Somaiya College of Engineering.
               </p>
-              <p>
-                What I care about: websites that look premium, load fast on any phone, and actually bring in customers.
-              </p>
+              <p>What I care about: websites that look premium, load fast on any phone, and actually bring in customers.</p>
             </div>
-          </Reveal>
-
-          <Reveal delay={0.16}>
-            <a href="#experience" className="mt-10 inline-flex items-center gap-2 border-b border-ivory/30 pb-1 text-[13px] text-ivory transition-colors hover:border-ivory">
-              See my experience ↓
-            </a>
+            <div className="mt-8"><ArrowButton onClick={() => scrollToId('experience')}>See my experience</ArrowButton></div>
           </Reveal>
         </div>
+        <Reveal className="w-full max-w-sm max-lg:order-first" delay={0.05}>
+          <TiltCard max={7} cardClassName="!rounded-[28px]">
+            <img
+              src={asset('img/aarya-about-crop.webp')}
+              alt="Aarya Thota standing outdoors in Mumbai, wearing a patterned kurta"
+              width={504} height={630} loading="lazy" decoding="async"
+              className="aspect-[4/5] w-full rounded-[28px] object-cover"
+            />
+          </TiltCard>
+          <p className="mt-3 text-sm text-muted">{site.location}</p>
+        </Reveal>
       </div>
     </section>
   )

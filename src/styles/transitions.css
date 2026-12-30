@@ -42,6 +42,7 @@
    centre, so the flip lands exactly on the "^"; non-scaling
    -stroke keeps the stroke width constant through the flip. */
 .t-acc-chevron {
+  align-items: center; justify-content: center;
   display: inline-flex;
   transform: scaleY(1);
   transform-origin: center;

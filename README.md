@@ -32,6 +32,7 @@ Other commands:
 | Services, process steps, FAQ, about timeline | `src/data/content.ts`    |
 | Your photos                                  | `public/img/`            |
 | Project screenshots                          | `public/work/`           |
+| Loader and hero cards | Put a 640×400 .webp in `public/cards/`, then change its `image` line in `src/data/cards.ts` |
 | Link-preview image (WhatsApp/LinkedIn shares) | `public/og-image.jpg`   |
 | Colours and fonts                            | `src/index.css` (`@theme`) |
 
@@ -55,10 +56,9 @@ At build time `vite.config.ts` adds Open Graph and Twitter share tags, JSON-LD s
 
 ## Credits
 
-- Liquid portrait hero (`src/components/ui/LiquidPortraitHero.tsx`) adapted from the Ember Portrait Hero on [21st.dev](https://21st.dev): WebGL fluid simulation over the photo.
-- Journey hero (`src/components/ui/JourneyHero.tsx`) adapted from systra-tools' Forest Passage Hero on [21st.dev](https://21st.dev); its forest photo and depth map are self-hosted in `public/img/forest-path*.webp`.
-- Work ring (`src/components/sections/WorkRing.tsx`) is original, inspired by the scroll-morph hero ("The future is built on AI") on 21st.dev.
+- Loader, hero arch and project deck (`src/components/Loader.tsx`, `HeroCarousel.tsx`, `ProjectDeck.tsx`, `src/lib/ring.ts`) are original plain CSS 3D.
+- Cursor label idea from "Cursor" by skyleen77, heading wipe from "Text Reveal Block" by soralabs, both on [21st.dev](https://21st.dev).
+- Running text from ScrollVelocity and row fills from FlowingMenu, [React Bits](https://reactbits.dev) (MIT + Commons Clause). Arrow button from [Uiverse](https://uiverse.io) (MIT).
 - Project scenes (`src/components/ProjectScene.tsx`) and liquid buttons (`src/components/ui/Liquid.tsx`) are original to this project; liquid-fill and scroll-reveal patterns on 21st.dev were used as references.
 - Design tokens, type, motion and layout rules: see [DESIGN.md](DESIGN.md).
-- Stacking cards adapted from Khoa Phan's component on [21st.dev](https://21st.dev); magnetic buttons adapted from Motion Primitives on 21st.dev.
 - Card tilt, text reveal, accordion, success check, error shake, shimmer and link-hover recipes from [Transitions.dev](https://transitions.dev) (`src/styles/transitions.css`).

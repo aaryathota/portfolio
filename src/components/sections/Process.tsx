@@ -1,54 +1,31 @@
-import { useLayoutEffect, useRef } from 'react'
-import { gsap } from 'gsap'
+import type { CSSProperties } from 'react'
 import { steps } from '../../data/content'
 import { SectionHeading } from '../ui/SectionHeading'
+import { Reveal } from '../ui/Reveal'
 
-/** Four steps; a coral progress line draws across as the section scrolls into view (GSAP scrub). */
+const TINTS = [['#b5e6d4', '#0c3a37'], ['#ffc83d', '#1c1738'], ['#ff8a68', '#1c1738'], ['#2f4fc4', '#fff6e4']]
+
+/** Four steps that climb across the page. */
 export function Process() {
-  const root = useRef<HTMLElement>(null)
-
-  useLayoutEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const ctx = gsap.context(() => {
-      gsap.fromTo('[data-progress]', { scaleX: 0, scaleY: 0 }, {
-        scaleX: 1, scaleY: 1, ease: 'none',
-        scrollTrigger: { trigger: '[data-steps]', start: 'top 75%', end: 'bottom 55%', scrub: 0.6 },
-      })
-      gsap.from('[data-step]', {
-        opacity: 0, y: 40, duration: 1, ease: 'expo.out', stagger: 0.12,
-        scrollTrigger: { trigger: '[data-steps]', start: 'top 80%' },
-      })
-    }, root)
-    return () => ctx.revert()
-  }, [])
-
   return (
-    <section ref={root} id="process" aria-labelledby="process-title" className="relative px-4 py-24 sm:px-8 sm:py-32">
-      <div className="mx-auto max-w-6xl">
+    <section id="process" aria-labelledby="process-title" className="contours sect !pt-0">
+      <div className="wrap">
         <SectionHeading
           id="process-title"
-          eyebrow="How it works"
-          title={<>From first message to launch, <span className="serif-em">in four steps.</span></>}
+          title={<>First message to launch, <span className="tint">in four steps.</span></>}
           intro="You see your design before you commit to anything. That’s the point of the free mockup."
         />
-        <div data-steps className="relative mt-16">
-          {/* track: vertical on mobile, horizontal on desktop */}
-          <div aria-hidden="true" className="absolute left-[19px] top-2 h-[calc(100%-1rem)] w-px bg-line lg:left-0 lg:right-0 lg:top-[19px] lg:h-px lg:w-full">
-            <div data-progress className="size-full origin-top bg-coral lg:origin-left" />
-          </div>
-          <ol className="relative grid gap-10 lg:grid-cols-4 lg:gap-8">
-            {steps.map((s, i) => (
-              <li data-step key={s.step} className="relative pl-14 lg:pl-0 lg:pt-14">
-                <span className={`absolute left-0 top-0 grid size-10 place-items-center rounded-full border text-[13px] ${i === 1 ? 'border-coral bg-coral text-ink' : 'border-line bg-ink text-ivory'}`}>
-                  {s.step}
-                </span>
-                <h3 className="text-xl font-medium tracking-tight">{s.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{s.body}</p>
-                {i === 1 && <p className="mt-3 text-[13px] text-coral">Free · no obligation</p>}
-              </li>
-            ))}
-          </ol>
-        </div>
+        <ol className="steps mt-12 sm:mt-16">
+          {steps.map((s, i) => (
+            <Reveal as="li" key={s.step} delay={i * 0.08} y={60}>
+              <div className="step" style={{ '--g': TINTS[i][0], '--i': TINTS[i][1], '--k': i } as CSSProperties}>
+                <b aria-hidden="true">{i + 1}</b>
+                <h3 className="mt-auto pt-8 text-xl">{s.title}</h3>
+                <p className="mt-2 leading-relaxed">{s.body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </section>
   )

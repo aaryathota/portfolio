@@ -1,35 +1,35 @@
 import { site, whatsappLink } from '../config/site'
-import { GithubIcon, InstagramIcon, LinkedinIcon } from './ui/icons'
+import { WhatsAppButton } from './ui/Buttons'
+import { WipeHeading } from './ui/SectionHeading'
 
 const YEAR = new Date().getFullYear()
+const pages = [['Experience', 'experience'], ['Work', 'work'], ['Services', 'services'], ['About', 'about'], ['FAQ', 'faq']]
+const out = { target: '_blank', rel: 'noopener noreferrer' }
 
 export function Footer() {
   return (
-    <footer className="border-t border-line px-4 pb-28 pt-14 sm:px-8 sm:pb-12">
-      <div className="mx-auto max-w-6xl">
-        {/* Decorative wordmark drawn by CSS (not text), so contrast audits skip it. */}
-        <div
-          aria-hidden="true"
-          data-mark={site.name}
-          className="select-none font-display text-[clamp(4rem,17vw,13rem)] leading-[0.85] tracking-tight text-ivory/[0.07] before:content-[attr(data-mark)]"
-        />
-        <div className="mt-10 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-1.5 text-sm text-muted">
-            <p className="text-ivory">{site.name} · {site.role}</p>
-            <p>{site.location}, India</p>
-            <p>
-              <a className="hover:text-ivory" href={`mailto:${site.email}`}>{site.email}</a>
-              {' · '}
-              <a className="hover:text-ivory" href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp {site.phoneDisplay}</a>
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <a href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid size-11 place-items-center rounded-full border border-line text-muted transition-colors hover:text-ivory"><InstagramIcon className="size-[18px]" /></a>
-            {site.linkedin && <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid size-11 place-items-center rounded-full border border-line text-muted transition-colors hover:text-ivory"><LinkedinIcon className="size-[18px]" /></a>}
-            <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="grid size-11 place-items-center rounded-full border border-line text-muted transition-colors hover:text-ivory"><GithubIcon className="size-[18px]" /></a>
+    <footer className="foot">
+      <div className="on-night folder">
+        <p className="folder-tab">{site.location}</p>
+        <WipeHeading className="big max-w-[16ch]">Got an idea? <span className="tint">Let’s get it live.</span></WipeHeading>
+        <div className="mt-8"><WhatsAppButton /></div>
+        <div className="mt-16 grid gap-10 border-t border-line pt-8 sm:grid-cols-[1fr_1fr_1.6fr] sm:mt-24">
+          <nav aria-label="Footer">
+            <ul className="space-y-1.5 text-lg">
+              {pages.map(([t, id]) => <li key={id}><a className="line inline-block py-0.5" href={`${import.meta.env.BASE_URL}#${id}`}>{t}</a></li>)}
+            </ul>
+          </nav>
+          <ul className="space-y-1.5 text-lg">
+            <li><a className="line inline-block py-0.5" href={site.github} {...out}>GitHub</a></li>
+            <li><a className="line inline-block py-0.5" href={site.instagram} {...out}>Instagram</a></li>
+            {site.linkedin && <li><a className="line inline-block py-0.5" href={site.linkedin} {...out}>LinkedIn</a></li>}
+          </ul>
+          <div className="text-lg sm:text-right">
+            <a className="line inline-block py-0.5" href={`mailto:${site.email}`}>{site.email}</a><br />
+            <a className="line inline-block py-0.5" href={whatsappLink()} {...out}>{site.phoneDisplay}</a>
           </div>
         </div>
-        <p className="mt-10 text-xs text-muted">© {YEAR} {site.name}. Designed and built by me.</p>
+        <p className="mt-12 pb-12 text-sm text-muted sm:pb-0">© {YEAR} {site.name}. Designed and built by me.</p>
       </div>
     </footer>
   )

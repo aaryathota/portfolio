@@ -3,6 +3,7 @@ import { Mail, Phone, ArrowUpRight, Loader2 } from 'lucide-react'
 import { site, whatsappLink } from '../../config/site'
 import { WhatsAppButton } from '../ui/Buttons'
 import { Reveal } from '../ui/Reveal'
+import { WipeHeading } from '../ui/SectionHeading'
 import { InstagramIcon, LinkedinIcon, GithubIcon, WhatsAppIcon } from '../ui/icons'
 
 const needs = ['Business website', 'Landing page', 'E-commerce', 'Web app', 'Dashboard / admin', 'AI automation', 'Redesign']
@@ -95,22 +96,17 @@ export function Contact() {
   const field = 'w-full rounded-2xl border border-line bg-ink px-4 py-3.5 text-[15px] text-ivory placeholder:text-muted/70 outline-none transition-colors focus:border-ivory/40'
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden px-4 py-24 sm:px-8 sm:py-32">
-      <div className="relative mx-auto max-w-6xl">
-        <Reveal className="text-center">
-          <p className="text-[13px] text-coral">Let’s build yours</p>
-          <h2 id="contact-title" className="mx-auto mt-5 max-w-4xl text-balance text-[clamp(2.6rem,7vw,5.6rem)] leading-[0.95]">
-            Your business deserves <span className="serif-em">a better website.</span>
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl text-lg text-muted">
+    <section id="contact" aria-labelledby="contact-title" className="contours sect !pt-0">
+      <div className="wrap">
+        <WipeHeading id="contact-title" className="big max-w-[13ch]">Your business deserves <span className="tint">a better website.</span></WipeHeading>
+        <Reveal delay={0.1}>
+          <p className="mb-7 mt-6 max-w-xl text-lg leading-relaxed text-muted">
             Message me on WhatsApp and get a free mockup of your homepage in {site.mockupTurnaround}. No cost, no obligation.
           </p>
-          <div className="mt-9 flex justify-center">
-            <WhatsAppButton />
-          </div>
+          <WhatsAppButton />
         </Reveal>
 
-        <div className="mt-20 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+        <div className="mt-16 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
           <Reveal>
             <form ref={formRef} onSubmit={onSubmit} noValidate className="rounded-[28px] border border-line bg-surface p-6 sm:p-8" aria-describedby="form-note">
               <h3 className="text-2xl font-medium tracking-tight">Prefer a form? Tell me about your project.</h3>
@@ -171,7 +167,7 @@ export function Contact() {
                 >
                   {status === 'sending' ? <><Loader2 className="size-4 animate-spin" /> Sending…</> : 'Send enquiry'}
                 </button>
-                <a href={whatsappLink()} onClick={(e) => { e.currentTarget.href = whatsappFromForm() }} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full border border-line px-5 text-sm text-ivory transition-colors hover:border-wa/50 hover:text-wa">
+                <a href={whatsappLink()} onClick={(e) => { e.currentTarget.href = whatsappFromForm() }} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-full border border-line px-5 text-sm text-ivory transition-colors hover:border-wa hover:bg-wa hover:text-wa-ink">
                   <WhatsAppIcon className="size-4" /> Send on WhatsApp instead
                 </a>
               </div>
@@ -179,7 +175,7 @@ export function Contact() {
               <div aria-live="polite" className="min-h-[1.5rem]">
                 {status === 'sent' && (
                   <p className="mt-5 flex items-center gap-3 text-ivory">
-                    <span className="t-success-check grid size-8 place-items-center rounded-full bg-wa/15 text-wa" data-state="in">
+                    <span className="t-success-check grid size-8 place-items-center rounded-full bg-wa text-wa-ink" data-state="in">
                       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
                     </span>
                     Thanks! Your message is on its way. I’ll get back to you soon.

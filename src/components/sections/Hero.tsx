@@ -1,141 +1,59 @@
+import { Fragment, useState, type CSSProperties } from 'react'
+import { Pause, Play } from 'lucide-react'
 import { site, whatsappLink } from '../../config/site'
-import { WhatsAppButton } from '../ui/Buttons'
-import { WhatsAppIcon } from '../ui/icons'
-import { useReducedMotion } from 'framer-motion'
-import { asset } from '../../lib/asset'
-import { GooButton, JourneyHero, type JourneyStop } from '../ui/JourneyHero'
-import { LiquidPortraitHero, type PortraitSource } from '../ui/LiquidPortraitHero'
+import { HeroCarousel } from '../HeroCarousel'
+import { ArrowButton, WhatsAppButton } from '../ui/Buttons'
+import { prefersReduced, type Phase } from '../../lib/ring'
+import { scrollToId } from '../../lib/scroll'
 
-// Aarya's real path, told as stops on a trail. Facts only (see Experience.tsx);
-// the order of the three undated roles is the order they appear on the résumé.
-const stops: JourneyStop[] = [
-  {
-    place: `Start · ${site.location.split(',').pop()?.trim()}`,
-    role: 'Web developer · websites, web apps, AI tools',
-    from: 0,
-    lines: ['Design, code and AI,', 'built end to end.'],
-    detail:
-      'I’m Aarya. I take an idea from the first sketch to a fast, live website, web app or AI tool that turns visitors into customers. Scroll to walk the path that got me here.',
-    cta: 'start',
-  },
-  {
-    place: 'K. J. Somaiya · B.Tech',
-    role: 'B.Tech, Information Technology · studying',
-    from: 0.11,
-    lines: ['Computer engineering', 'is where it took root.'],
-    detail:
-      'The engineering foundation under everything I build: programming, data structures, databases and software design. I study here alongside real client and product work.',
-    tags: ['Programming', 'Data structures', 'Databases', 'Software design'],
-  },
-  {
-    place: 'Impactshaala · UI/UX',
-    role: 'UI/UX Designer',
-    from: 0.22,
-    lines: ['Designing interfaces first,', 'so I design before I code.'],
-    detail:
-      'Designing user interfaces is where my habit comes from: I design the key screens first, so we agree on the experience before anything is built.',
-    tags: ['UI/UX', 'Interface design'],
-  },
-  {
-    place: 'P.Sonkar House of Ventures',
-    role: 'Freelance · founder website & admin panel',
-    from: 0.33,
-    lines: ['A founder’s website', 'he can edit himself.'],
-    detail:
-      'A multi-page site for a founder running several ventures, with an admin panel that lets him edit and publish every page himself, plus enquiries stored in Supabase.',
-    tags: ['React', 'Supabase', 'GSAP', 'Admin panel'],
-  },
-  {
-    place: 'Deloitte India · SAP',
-    role: 'Business Analyst & Technology Intern · SAP Deployment Cell',
-    from: 0.45,
-    lines: ['Deloitte taught me to start', 'from the business goal.'],
-    detail:
-      'In Deloitte’s SAP practice I turned business requirements into clear technical plans. Since then, every project I take on starts with the goal, not the technology.',
-    tags: ['Requirements', 'SAP', 'Analysis'],
-  },
-  {
-    place: 'TeamFlint · U.S. law firm',
-    role: 'Full-Stack Developer · paid contract · Law Offices of Mary Kennedy, Illinois',
-    from: 0.57,
-    lines: ['Flint turns a law firm’s calls', 'into structured transcripts.'],
-    detail:
-      'I delivered Flint, an internal system that turns the firm’s daily client calls into transcripts stored in a structured database. I owned the AWS infrastructure, the API, the front-end UI and the database integration. It is now part of the firm’s daily workflow.',
-    tags: ['AWS', 'REST API', 'Database', 'Front end'],
-  },
-  {
-    place: 'Runtime Solutions · now',
-    role: 'Full-Stack Developer Intern · Nov 2026 – now',
-    from: 0.69,
-    lines: ['Full-stack, every day,', 'inside a product team.'],
-    detail:
-      'My current role: full-stack development, day to day, inside a working product team. Alongside it, I design and build websites and web apps for businesses.',
-    tags: ['Full stack', 'Product team', 'Current'],
-  },
-  {
-    place: 'Next stop',
-    role: 'Free homepage mockup · no obligation',
-    from: 0.8,
-    lines: ['Your website', 'could be the next stop.'],
-    detail: `Tell me about your business on WhatsApp and I’ll design a free homepage mockup in ${site.mockupTurnaround}. No obligation.`,
-    cta: 'end',
-  },
-]
+const PETALS = Array.from({ length: 14 }, (_, i) => ({
+  '--x': `${(i * 37 + 9) % 112}%`,
+  '--s': `${7 + ((i * 5) % 8)}px`,
+  '--d': `${13 + ((i * 7) % 11)}s`,
+  '--w': `${-((i * 3.7) % 20)}s`,
+  '--c': ['#ff7f5c', '#ffd34f', '#f59ac0', '#fff2cf'][i % 4],
+}) as CSSProperties)
 
-// The hero portrait: an AI-edited version of a real photo of Aarya.
-const photo: PortraitSource = { src: asset('/img/aarya-hero-wide.webp'), focus: [0.5, 0.42] }
-const GROUND = '#0b0d07' // sampled from the photo's edges
+/** Splits a phrase into words that rise one after another; `at` is the first word's place in the sentence. */
+const rise = (text: string, at: number) =>
+  text.split(' ').map((w, i) => <Fragment key={i}>{i > 0 && ' '}<span className="sky-word" style={{ '--i': at + i } as CSSProperties}>{w}</span></Fragment>)
 
-const linkCls =
-  'inline-flex min-h-11 items-center gap-2 border-b border-current pb-0.5 font-mono text-[11.5px] uppercase tracking-[0.16em] transition-colors duration-300'
-
-export function Hero({ ready }: { ready: boolean }) {
-  const reduced = !!useReducedMotion()
+/** In-page link inside the opening sentence, underlined in its own colour. */
+function Word({ to, u, on, at, children }: { to: string; u: string; on?: string; at: number; children: string }) {
   return (
-    <>
-      <LiquidPortraitHero
-        photo={photo}
-        ground={GROUND}
-        alt={`Portrait of ${site.name}`}
-        start={ready}
-        reduced={reduced}
-        titleId="hero-title"
-        name={site.name.split(' ')[0].toUpperCase()}
-        srTitle={`${site.name}, web developer in Mumbai: websites, web apps and AI tools that bring your business customers.`}
-        lines={[<>Built to bring</>, <>you customers.</>]}
-        intro={
-          <p className="max-w-[30rem] text-[15.5px] leading-relaxed text-ivory/85 md:text-[16.5px]">
-            I’m {site.name.split(' ')[0]}, a web developer in Mumbai. I design and build websites, web apps and AI tools for businesses,
-            end to end. Your first homepage mockup is free, in {site.mockupTurnaround}.
-          </p>
-        }
-        links={
-          <>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-wa px-5 py-2.5 font-mono text-[11.5px] font-semibold uppercase tracking-[0.14em] text-wa-ink shadow-[0_8px_30px_-8px_rgba(37,211,102,0.6)] transition-colors duration-300 hover:bg-ivory hover:text-ink">
-              <WhatsAppIcon className="size-4" aria-hidden />
-              Get your free mockup
-              <span className="sr-only">(opens WhatsApp)</span>
-            </a>
-            <a href="#work" className={`${linkCls} text-ivory/85 hover:text-coral`}>
-              See the work
-            </a>
-          </>
-        }
-      />
-      <JourneyHero
-      stops={stops}
-      start={ready}
-      title={`${site.name}: web developer in Mumbai building websites, web apps and AI tools that turn visitors into customers`}
-      startCta={
-        <div className="flex flex-col items-start gap-3">
-          <WhatsAppButton />
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ivory/70">
-            Free homepage mockup in {site.mockupTurnaround} · No obligation
-          </p>
+    <a href={`#${to}`} onClick={(e) => { e.preventDefault(); scrollToId(to) }} style={{ '--u': u, '--on': on } as CSSProperties}>{rise(children, at)}</a>
+  )
+}
+
+/** Opening screen: project cards floating out of a sunset, and one sentence on what Aarya does. */
+export function Hero({ phase }: { phase: Phase }) {
+  const [paused, setPaused] = useState(prefersReduced)
+  return (
+    <section aria-labelledby="hero-title" className="sky-hero" data-shown={phase !== 'loading'}>
+      <div className="sky-panel" data-live={phase === 'done' && !paused}>
+        <div className="sky-bg" aria-hidden="true" />
+        {!paused && <div aria-hidden="true">{PETALS.map((s, i) => <span key={i} className="sky-petal" style={s} />)}</div>}
+        <HeroCarousel phase={phase} paused={paused} />
+        <div className="sky-cloud" aria-hidden="true" />
+        <button type="button" className="sky-pause" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Play animation' : 'Pause animation'}>
+          {paused ? <Play aria-hidden /> : <Pause aria-hidden />}
+        </button>
+      </div>
+      <div className="sky-foot">
+        <h1 id="hero-title" className="sky-lead">
+          <span className="sr-only">{site.name}. </span>
+          {rise('I build', 0)} <Word to="services" u="#5b7cf5" on="#fff" at={2}>websites</Word> {rise('that bring customers in,', 3)}{' '}
+          <Word to="work" u="#ff7f5c" at={7}>AI</Word> {rise('that does the busywork and', 8)}{' '}
+          <Word to="experience" u="#ffc83d" at={13}>apps</Word> {rise('teams open every day. Yours starts with a', 14)} <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" style={{ '--u': '#25d366' } as CSSProperties}>{rise('free mockup', 22)}</a>.
+        </h1>
+        <div className="sky-side">
+          <p className="sky-sub">TY BTech IT, KJ Somaiya.<br />Freelance web developer, Mumbai.</p>
+          <div className="sky-ctas">
+            <ArrowButton onClick={() => scrollToId('work')}>See my work</ArrowButton>
+            <WhatsAppButton size="md" label="WhatsApp me" />
+          </div>
         </div>
-      }
-      endCta={<GooButton label="Get Your Free Website Mockup" href={whatsappLink()} external />}
-    />
-    </>
+      </div>
+    </section>
   )
 }
