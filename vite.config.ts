@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -62,6 +63,19 @@ function seo(): Plugin {
         urls.map((u) => `  <url><loc>${siteUrl}${u}</loc></url>`).join('\n') +
         '\n</urlset>\n'
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap })
+    },
+    /** A real page per case study, so opening or refreshing its link works on any static host, with no rewrite rule. */
+    writeBundle({ dir = 'dist' }) {
+      const home = readFileSync(join(dir, 'index.html'), 'utf8')
+      for (const slug of slugs) {
+        const html = siteUrl
+          ? home
+              .replace(`rel="canonical" href="${siteUrl}/"`, `rel="canonical" href="${siteUrl}/work/${slug}"`)
+              .replace(`property="og:url" content="${siteUrl}/"`, `property="og:url" content="${siteUrl}/work/${slug}"`)
+          : home
+        mkdirSync(join(dir, 'work', slug), { recursive: true })
+        writeFileSync(join(dir, 'work', slug, 'index.html'), html)
+      }
     },
   }
 }
